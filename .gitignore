@@ -1,1 +1,6 @@
 .DS_Store
+node_modules/
+dist/
+# generated from /artifacts by scripts/prepare-assets.mjs
+public/img/
+public/media/
