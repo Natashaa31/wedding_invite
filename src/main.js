@@ -12,10 +12,11 @@ import Lenis from 'lenis';
 
 import { COUPLE, GARDEN, TRAVEL, FUNCTIONS, DAY_NAMES, MOMENTS } from './data.js';
 import {
-  defs, archPath, archFrame, archMaskUrl, archCarving, archBlooms, gardenArt, rangLageyaArt,
-  goldDefs, crestArt, vineArt, cornerArt, baseArt, monogramArt, inviteTrim, inviteInnerLine,
+  defs, archFrame, archMaskUrl, archCarving, archBlooms, gardenArt, rangLageyaArt,
   florals, goldSprig,
 } from './art.js';
+import { bouquetArt, bowArt, sealArt, pressedVineArt, pressedSprayArt, showerSprites } from './invite-art.js';
+import { createShower } from './shower.js';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -30,11 +31,6 @@ const photo = (name, alt, sizes, extra = '') =>
 
 /* ---------------- Opening: drawn pieces ---------------- */
 $('#defs').innerHTML = defs();
-$('#goldDefs').innerHTML = goldDefs();
-['TL', 'TR', 'BL', 'BR'].forEach(c => { $('#corner' + c).innerHTML = cornerArt(); });
-$('#invCrest').innerHTML = crestArt();
-$('#invBase').innerHTML = baseArt();
-$('#invMono').innerHTML = monogramArt();
 
 /* ---------------- Hero: the palace garden ----------------
    With GARDEN.ready the garden is a photograph whose own carved arch frames the view;
@@ -99,7 +95,6 @@ const gardenArch = () => {
   const a = shot.arch;
   return { l: box.l + a.left / 100 * box.w, t: box.t + a.top / 100 * box.h, w: a.width / 100 * box.w, h: a.height / 100 * box.h };
 };
-const gardenShape = () => photoMode ? { spring: shot.arch.spring, lobes: shot.arch.lobes } : {};
 
 if (photoMode) {
   hero.classList.add('photo');
@@ -386,41 +381,44 @@ if (!reduce) {
 const heroIn = gsap.timeline({ paused: true });
 if (!reduce) heroIn.from(['.hero-hi', '.hero-names', '.hero-date'], { opacity: 0, y: 14, duration: 1.5, stagger: .2, ease: 'power2.out' });
 
+/* ---------------- Petal shower ---------------- */
+const shower = reduce ? null : createShower($('#shower'), showerSprites());
+
 /* ---------------- The invitation ----------------
-   Its ivory arch is drawn in the same shape and proportions as the garden's carved arch,
-   so opening it pushes forward through one arch straight into the other. */
+   A parchment folio: two flaps with curved inner edges, tied with jute around a
+   dried-flower bouquet and sealed with wax. Breaking the seal unties the twine,
+   lifts the bouquet away and parts the flaps onto the garden. */
 const gate = $('#gate');
 const behind = $$('header.nav, main, footer.foot');
 hero.setAttribute('tabindex', '-1');
-let gateBox = null;
 
+/* The left flap's outline in px; the right flap is its mirror. Returns [fill, edge]. */
+const flapPaths = (W, H, g, mirror) => {
+  const cx = W / 2, w0 = Math.max(4, W * .01);
+  const X = x => (mirror ? W - x : x).toFixed(1), Y = y => y.toFixed(1);
+  const edge = `M${X(cx - g)} ${Y(-2)}C${X(cx - g)} ${Y(H * .2)} ${X(cx - w0)} ${Y(H * .22)} ${X(cx - w0)} ${Y(H * .4)}`
+    + `L${X(cx - w0)} ${Y(H * .6)}C${X(cx - w0)} ${Y(H * .78)} ${X(cx - g)} ${Y(H * .8)} ${X(cx - g)} ${Y(H + 2)}`;
+  const fill = `M${X(-2)} ${Y(-2)}L${edge.slice(1)}L${X(-2)} ${Y(H + 2)}Z`;
+  return [fill, edge];
+};
 const layoutGate = () => {
-  const T = gardenArch(), shape = gardenShape();
-  const vw = innerWidth, vh = innerHeight;
-  // the invitation's arch is a smaller copy of the garden's, so the push is always forwards
-  const k = Math.min(.8, (vh * .64) / T.h, (vw * .8) / T.w);
-  const w = T.w * k, h = T.h * k;
-  const l = (vw - w) / 2, t = Math.max(vh * .17, (vh - h) / 2 + vh * .03);
-  gateBox = { l, t, w, h, spring: shape.spring ?? .34 };
-  gate.style.setProperty('--gl', l + 'px');
-  gate.style.setProperty('--gt', t + 'px');
-  gate.style.setProperty('--gw', w + 'px');
-  gate.style.setProperty('--gh', h + 'px');
-  gate.style.setProperty('--hole-mask', archMaskUrl(shape));
-  $('#invClip path').setAttribute('d', archPath(shape));
-  $('#invTrim').innerHTML = inviteTrim(shape) + inviteInnerLine(shape);
-  const side = l - 18;
-  const vineTop = h * gateBox.spring * .55, vineH = h - vineTop - 10;
-  ['L', 'R'].forEach(sd => {
-    const v = $('#vine' + sd);
-    v.hidden = side < 44;
-    v.style.top = vineTop + 'px';
-    const vw2 = Math.min(56, side - 10);
-    v.style.height = vineH + 'px';
-    v.style.width = vw2 + 'px';
-    if (!v.hidden) v.innerHTML = vineArt(vineH * 60 / vw2, sd.toLowerCase());
+  const W = innerWidth, H = innerHeight;
+  const g = Math.max(80, Math.min(W * .26, H * .24));
+  gate.style.setProperty('--g', g + 'px');
+  [['#flapL', false], ['#flapR', true]].forEach(([sel, mirror]) => {
+    const el = $(sel), [fill, edge] = flapPaths(W, H, g, mirror);
+    $('.flap-paper', el).style.setProperty('--clip', `path('${fill}')`);
+    const svg = $('.flap-edge', el);
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    const inset = mirror ? 1 : -1;
+    $('.e1', svg).setAttribute('d', edge);
+    $('.e2', svg).setAttribute('d', edge);
+    $('.e2', svg).setAttribute('transform', `translate(${inset * 7} 0)`);
+    $('.e3', svg).setAttribute('d', edge);
+    $('.e3', svg).setAttribute('transform', `translate(${inset * 13} 0)`);
+    const vine = $('.flap-vine', el);
+    vine.innerHTML = pressedVineArt(vine.clientHeight * 80 / Math.max(1, vine.clientWidth));
   });
-  gate.style.setProperty('--copy-top', (h * gateBox.spring * .5) + 'px');
 };
 
 let resizeRaf = 0;
@@ -449,12 +447,17 @@ if (skipGate) {
   gate.remove();
   heroIn.progress(1);
   revealHero();
+  shower?.start();
   if (location.hash) requestAnimationFrame(() => document.querySelector(location.hash)?.scrollIntoView());
 } else {
   document.body.classList.add('locked');
   behind.forEach(el => { el.inert = true; });
   lenis?.stop();
-  gate.insertAdjacentHTML('afterbegin', `<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><clipPath id="invClip" clipPathUnits="objectBoundingBox"><path d=""/></clipPath></svg>`);
+  $('#bouquet').innerHTML = bouquetArt();
+  $('#bow').innerHTML = bowArt();
+  $('#sealWax').innerHTML = sealArt();
+  $$('.flap-spray', gate).forEach(el => { el.innerHTML = pressedSprayArt(); });
+  if (finePointer) $('#sealLabel').textContent = 'Click to open';
   layoutGate();
   document.fonts?.ready.then(() => { if (photoMode) layoutPhoto(); });
 
@@ -463,25 +466,32 @@ if (skipGate) {
     if (opened) return;
     opened = true;
     sessionStorage.setItem('gate-opened', '1');
-    $('#openInvite').disabled = true;
     gate.classList.add('opening');
     if (reduce) {
       gsap.to(gate, { opacity: 0, duration: .6, ease: 'power1.inOut', onComplete: finishGate });
       return;
     }
-    // Start the garden scaled down so its arch sits exactly in the invitation's arch,
-    // then carry both forward together until the garden is at rest.
-    const T = gardenArch(), G = gateBox, k = G.w / T.w, g = T.w / G.w;
-    gsap.set(scene, { transformOrigin: '0 0', x: G.l - T.l * k, y: G.t - T.t * k, scale: k });
-    gsap.set('#gateStage', { transformOrigin: '0 0' });
+    const W = innerWidth;
+    gsap.set(scene, { transformOrigin: '50% 45%', scale: 1.08 });
     gsap.timeline({ onComplete: finishGate })
-      .to('#invCopy', { opacity: 0, y: -10, duration: .45, ease: 'power1.in' }, 0)
-      .to('#invCentre', { opacity: 0, duration: .8, ease: 'power1.inOut' }, .3)
-      .to('#gateStage', { x: T.l - G.l * g, y: T.t - G.t * g, scale: g, duration: 1.8, ease: 'power2.inOut' }, .7)
-      .to(scene, { x: 0, y: 0, scale: 1, duration: 1.8, ease: 'power2.inOut' }, .7)
-      // the emerald frame dissolves into the carved sandstone around the same opening
-      .to(gate, { opacity: 0, duration: 1, ease: 'power1.inOut' }, 2.1)
-      .add(() => heroIn.play(), 2.7);
+      // the seal gives under the press, then lifts away
+      .to('#openInvite', { scale: .9, duration: .14, ease: 'power2.out' }, 0)
+      .to('#openInvite', { scale: 1.25, y: -14, opacity: 0, duration: .5, ease: 'power2.in' }, .14)
+      // the bow slips loose and the twine draws back to either edge
+      .to('#bow', { scale: .5, opacity: 0, rotation: 8, duration: .5, ease: 'power2.in' }, .3)
+      .to('.tw', { scaleX: 0, duration: .7, ease: 'power2.inOut' }, .4)
+      .to('.strip-top, .strip-bottom', { opacity: 0, duration: .5, ease: 'power1.in' }, .55)
+      // the bouquet is lifted up and out
+      .to('#bouquet', { yPercent: -95, scale: .9, duration: 1.2, ease: 'power2.in' }, .7)
+      .to('#bouquet', { opacity: 0, duration: .45, ease: 'none' }, 1.4)
+      // the flaps part onto the garden
+      .to('#flapL', { x: -(W / 2 + 40), duration: 1.5, ease: 'power3.inOut' }, 1.05)
+      .to('#flapR', { x: W / 2 + 40, duration: 1.5, ease: 'power3.inOut' }, 1.05)
+      .to('#gateStrip', { opacity: 0, duration: 1, ease: 'power1.inOut' }, 1.25)
+      .to(scene, { scale: 1, duration: 2.2, ease: 'power2.out' }, 1.05)
+      .add(() => shower?.burst(), 1.2)
+      .add(() => heroIn.play(), 1.9)
+      .add(() => shower?.start(), 2.4);
   };
   $('#openInvite').addEventListener('click', open);
   $('#openInvite').focus({ preventScroll: true });

@@ -1,5 +1,5 @@
 /* Drawn artwork, all plain SVG strings:
-   the cusped jharokha arch, the ribbon-tied invitation, soft florals and drapes,
+   the cusped jharokha arch, soft florals and drapes,
    the royal garden behind the hero arch, and the Rang Lageya pastel garden. */
 
 const f = n => +n.toFixed(2);
@@ -150,7 +150,7 @@ export function goldSprig() {
   </svg>`;
 }
 
-/* ---------------- The invitation: emerald and antique gold ---------------- */
+/* ---------------- Gold line ornament ---------------- */
 const GOLD = '#b38d50';
 
 /* Lotus line drawing centred on (0,0), used on the hero arch. */
@@ -161,110 +161,6 @@ const lotus = (scale = 1) => `<g transform="scale(${scale})" fill="none" stroke=
   <path d="M-30 16H30"/>
   <circle cx="0" cy="-28" r="2" fill="${GOLD}" stroke="none"/>
 </g>`;
-
-/* Shared gold gradients for the invitation ornaments (one hidden <svg>). */
-export function goldDefs() {
-  return `<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
-    <linearGradient id="gfill" x1="0" x2=".3" y1="0" y2="1">
-      <stop offset="0" stop-color="#f6e4ad"/><stop offset=".45" stop-color="#d4ab5c"/><stop offset="1" stop-color="#94692b"/>
-    </linearGradient>
-    <linearGradient id="gline" x1="0" x2="1" y1="0" y2="1">
-      <stop offset="0" stop-color="#f1d793"/><stop offset=".5" stop-color="#c89a4b"/><stop offset="1" stop-color="#e7c77f"/>
-    </linearGradient>
-  </defs></svg>`;
-}
-
-const G_STROKE = 'stroke="url(#gline)" fill="none" stroke-linecap="round" stroke-linejoin="round"';
-const gLeaf = (x, y, len, deg) =>
-  `<path d="M0 0C7-9 22-11 32 0C22 11 7 9 0 0Z" transform="translate(${f(x)} ${f(y)}) rotate(${f(deg)}) scale(${f(len / 32)})" fill="url(#gfill)"/>`;
-const gFlower = (x, y, r, n = 8) => {
-  let s = `<g transform="translate(${f(x)} ${f(y)})">`;
-  for (let i = 0; i < n; i++) s += `<ellipse cx="0" cy="${f(-r * .58)}" rx="${f(r * .3)}" ry="${f(r * .5)}" transform="rotate(${f(i * 360 / n)})" fill="url(#gfill)"/>`;
-  return s + `<circle r="${f(r * .32)}" fill="#8a6128"/><circle r="${f(r * .18)}" fill="#f3dd9f"/></g>`;
-};
-const gBud = (x, y, r, deg) => `<g transform="translate(${f(x)} ${f(y)}) rotate(${f(deg)})">
-  <path d="M0 ${f(r)}C${f(-r * .9)} ${f(r * .2)} ${f(-r * .5)} ${f(-r)} 0 ${f(-r * 1.3)}C${f(r * .5)} ${f(-r)} ${f(r * .9)} ${f(r * .2)} 0 ${f(r)}Z" fill="url(#gfill)"/>
-  <path d="M0 ${f(r)}V${f(-r * .7)}" stroke="#8a6128" stroke-width=".8" opacity=".6"/></g>`;
-/* An acanthus scroll: a sweeping stem that curls into a spiral, with leaves along it. */
-const gScroll = (x, y, s, deg = 0, flip = false) => `<g transform="translate(${f(x)} ${f(y)}) rotate(${f(deg)}) scale(${flip ? -s : s} ${s})">
-  <path d="M0 0C18-24 52-28 68-8 80 8 70 26 54 25 42 24 38 12 47 7 53 4 58 10 55 15" ${G_STROKE} stroke-width="${f(2.2 / s)}"/>
-  ${gLeaf(16, -16, 20, -60)}${gLeaf(36, -24, 18, -10)}${gLeaf(60, -20, 14, 40)}
-</g>`;
-
-/* Crest that sits on the apex of the arch. Centred on (0,0) at its base. */
-export function crestArt() {
-  const half = `${gScroll(-14, -8, .9, 200, false)}${gScroll(-70, -14, .62, 190, false)}${gBud(-118, -26, 8, -70)}${gLeaf(-40, -40, 22, -150)}${gFlower(-96, -44, 9, 6)}`;
-  return `<svg viewBox="-150 -110 300 120" aria-hidden="true" focusable="false">
-    <g>${half}</g><g transform="scale(-1 1)">${half}</g>
-    <path d="M0-14C14-34 14-70 0-94-14-70-14-34 0-14Z" fill="url(#gfill)"/>
-    <path d="M-4-16C-26-24-40-46-42-70-22-60-8-42-4-16ZM4-16C26-24 40-46 42-70 22-60 8-42 4-16Z" fill="url(#gfill)" opacity=".9"/>
-    <path d="M0-20V-86" stroke="#8a6128" stroke-width="1" opacity=".55"/>
-    ${gFlower(0, -100, 7, 6)}
-    <path d="M-60 0H60" stroke="url(#gline)" stroke-width="1.6"/>
-    <circle cx="0" cy="0" r="3" fill="url(#gfill)"/>
-  </svg>`;
-}
-
-/* A climbing vine for either side of the arch; 60 wide, h tall. */
-export function vineArt(h, side) {
-  h = Math.max(120, Math.round(h));
-  let stem = 'M30 0', parts = '';
-  const step = 64;
-  for (let y = 0, i = 0; y < h; y += step, i++) {
-    const dir = i % 2 ? 1 : -1;
-    stem += `C${30 + dir * 22} ${y + step * .3} ${30 + dir * 22} ${y + step * .7} 30 ${y + step}`;
-    const yy = y + step * .5;
-    parts += gScroll(30 + dir * 4, yy, .34, dir > 0 ? -20 : 200, dir < 0);
-    parts += gLeaf(30, yy - 18, 16, dir > 0 ? -40 : 220);
-    if (i % 2 === 0) parts += gFlower(30 - dir * 14, yy + 14, 6.5, 6);
-    else parts += gBud(30 - dir * 12, yy + 12, 5, dir * 30);
-  }
-  return `<svg viewBox="0 0 60 ${h}" preserveAspectRatio="xMidYMin meet" aria-hidden="true" focusable="false" style="${side === 'r' ? 'transform:scaleX(-1)' : ''}">
-    <path d="${stem}" ${G_STROKE} stroke-width="1.6"/>${parts}</svg>`;
-}
-
-/* Corner ornament for the frame around the whole screen (top-left; mirror for others). */
-export function cornerArt() {
-  return `<svg viewBox="0 0 200 200" aria-hidden="true" focusable="false">
-    <path d="M14 196V30Q14 14 30 14H196" ${G_STROKE} stroke-width="1.8"/>
-    <path d="M24 196V36Q24 24 36 24H196" ${G_STROKE} stroke-width=".8" opacity=".7"/>
-    ${gFlower(44, 44, 16, 8)}
-    ${gScroll(62, 40, .7, 0)}${gScroll(40, 62, .7, 90, true)}
-    ${gScroll(116, 34, .45, -6)}${gScroll(34, 116, .45, 96, true)}
-    ${gBud(150, 28, 6, 90)}${gBud(28, 150, 6, 180)}
-    ${gLeaf(66, 66, 26, 45)}
-  </svg>`;
-}
-
-/* Band that sits under the arch, at the base of the invitation. */
-export function baseArt() {
-  const half = `${gScroll(-16, 0, .8, 180, false)}${gScroll(-80, -2, .55, 185, false)}${gLeaf(-130, -4, 20, 180)}`;
-  return `<svg viewBox="-160 -30 320 50" aria-hidden="true" focusable="false">
-    <g>${half}</g><g transform="scale(-1 1)">${half}</g>${gFlower(0, 0, 13, 8)}</svg>`;
-}
-
-/* The I&A monogram in a double gold ring. */
-export function monogramArt() {
-  return `<svg viewBox="-40 -40 80 80" aria-hidden="true" focusable="false">
-    <circle r="37" fill="none" stroke="url(#gline)" stroke-width="1.6"/>
-    <circle r="32" fill="none" stroke="url(#gline)" stroke-width=".7"/>
-    ${[0, 90, 180, 270].map(a => `<circle cx="0" cy="-37" r="2.4" fill="url(#gfill)" transform="rotate(${a})"/>`).join('')}
-    <text x="0" y="9" text-anchor="middle" class="mono-t">I<tspan class="mono-amp">&amp;</tspan>A</text>
-  </svg>`;
-}
-
-/* Gold outlines that follow the invitation's arch, drawn a little further out each time. */
-export function inviteTrim(shape) {
-  const d = archPath(shape).replace(/V1Z$/, 'V1');
-  const layer = (cls, inset) => `<svg class="trim ${cls}" style="inset:${-inset}px;width:calc(100% + ${inset * 2}px);height:calc(100% + ${inset}px)" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="${d}" pathLength="600"/></svg>`;
-  return layer('t-rim', 0) + layer('t-bead', 9) + layer('t-line', 17) + layer('t-line2', 23);
-}
-
-/* The same outline drawn just inside the ivory centre. */
-export function inviteInnerLine(shape) {
-  const d = archPath(shape).replace(/V1Z$/, 'V1');
-  return `<svg class="inner-line" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="${d}"/></svg>`;
-}
 
 /* ---------------- The royal garden (hero) ----------------
    1600 × 1200, vanishing point at the centre (800, 600).

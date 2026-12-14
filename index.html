@@ -15,32 +15,41 @@
 <body>
 <div id="defs"></div>
 
-<!-- ===== Opening: the royal invitation ===== -->
+<!-- ===== Opening: the folio tied with a dried-flower bouquet ===== -->
 <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
-  <div id="goldDefs"></div>
-  <div class="gate-stage" id="gateStage">
-    <div class="gate-field" aria-hidden="true"></div>
-    <div class="gate-frame" aria-hidden="true">
-      <i class="c tl" id="cornerTL"></i><i class="c tr" id="cornerTR"></i><i class="c bl" id="cornerBL"></i><i class="c br" id="cornerBR"></i>
+  <div class="gate-strip" id="gateStrip">
+    <div class="strip-top">
+      <p class="inv-hi" lang="hi">शुभ विवाह</p>
+      <h1 class="inv-names" id="gateTitle">Isha <span class="amp">&amp;</span> Aman</h1>
     </div>
-    <div class="gate-arch" id="gateArch">
-      <div class="inv-centre" id="invCentre">
-        <div class="inv-copy" id="invCopy">
-          <span class="inv-mono" id="invMono"></span>
-          <p class="inv-hi" lang="hi">शुभ विवाह</p>
-          <h1 class="inv-names" id="gateTitle">Isha <span class="amp">&amp;</span> Aman</h1>
-          <p class="inv-date">24–26 January 2027</p>
-          <button class="inv-open" id="openInvite" type="button">Open Invitation</button>
-        </div>
-      </div>
-      <div class="inv-trim" id="invTrim" aria-hidden="true"></div>
-      <div class="inv-crest" id="invCrest" aria-hidden="true"></div>
-      <div class="inv-vine l" id="vineL" aria-hidden="true"></div>
-      <div class="inv-vine r" id="vineR" aria-hidden="true"></div>
-      <div class="inv-base" id="invBase" aria-hidden="true"></div>
+    <div class="strip-bottom">
+      <p class="inv-date">24–26 January 2027</p>
+      <p class="inv-place">Mechinagar, Nepal</p>
     </div>
   </div>
+  <div class="flap l" id="flapL" aria-hidden="true">
+    <div class="flap-paper">
+      <svg class="flap-edge"><path class="e1"/><path class="e2"/><path class="e3"/></svg>
+      <div class="flap-vine"></div>
+      <div class="flap-spray"></div>
+    </div>
+  </div>
+  <div class="flap r" id="flapR" aria-hidden="true">
+    <div class="flap-paper">
+      <svg class="flap-edge"><path class="e1"/><path class="e2"/><path class="e3"/></svg>
+      <div class="flap-vine"></div>
+      <div class="flap-spray"></div>
+    </div>
+  </div>
+  <div class="twine" id="twine" aria-hidden="true"><i class="tw l"></i><i class="tw r"></i></div>
+  <div class="bouquet" id="bouquet" aria-hidden="true"></div>
+  <div class="bow" id="bow" aria-hidden="true"></div>
+  <button class="seal" id="openInvite" type="button" aria-label="Open the invitation">
+    <span class="seal-wax" id="sealWax" aria-hidden="true"></span>
+    <span class="seal-label" id="sealLabel">Tap to open</span>
+  </button>
 </div>
+<canvas class="shower" id="shower" aria-hidden="true"></canvas>
 
 <header class="nav" id="nav">
   <a class="mono" href="#top" aria-label="Isha and Aman, back to top">I<i>&amp;</i>A</a>
