@@ -7,12 +7,51 @@
 export const COUPLE = {
   one: 'Isha',
   two: 'Aman',
+  dates: '24–26 January 2027',
   hashtag: '#IAMinlove',
   instagram: 'https://www.instagram.com/iaminlove2601/',
   instagramHandle: '@iaminlove2601',
   start: [2027, 0, 24], // year, month (0 = January), day
   end: [2027, 0, 26],
   rsvpUrl: '', // paste the RSVP form link here to replace the preview form
+  portrait: 'img_0255', // the photo revealed on the first scroll (from artifacts/photos)
+  portraitFocus: '50% 30%',
+};
+
+/* ---------- The palace garden behind the invitation ----------
+   Photographic garden, in two crops:
+     artifacts/garden.jpg       portrait, used on phones and tall screens
+     artifacts/garden-wide.jpg  landscape, used on desktop and wide screens
+   (.png or .webp work too). `npm run dev` turns them into img/garden-*.webp.
+   Set ready: true once the clean files are in place. Until then the drawn garden shows.
+   If you only have one crop, delete the other entry and it is used everywhere.
+
+   Every box below is in percent of that image:
+     arch   the carved opening the invitation's arch dissolves into (spring/lobes shape its scallops)
+     pool   the water; ripples never leave it. clip trims the box to the pool's shape
+     title  where the names and dates sit (centre point)
+     keep   the part that must always stay on screen (arch down to the pool)  */
+export const GARDEN = {
+  ready: true,
+  alt: 'A sunlit palace garden seen through a carved sandstone arch: pillars in the foreground, a long reflecting pool, cypress trees and domed pavilions in the distance',
+  images: [
+    {
+      file: 'garden', ratio: 756 / 1344,
+      arch: { left: 21.8, top: 25.7, width: 56.5, height: 45, spring: .37, lobes: 5 },
+      pool: { left: 31.3, top: 56, width: 37.5, height: 5, clip: 'polygon(27% 0, 73% 0, 73% 40%, 100% 42%, 100% 100%, 0 100%, 0 42%, 27% 40%)' },
+      title: { x: 50.3, y: 33.5 },
+      keep: { left: 21.8, top: 24, width: 56.5, height: 41 },
+    },
+    {
+      file: 'garden-wide', ratio: 1344 / 756,
+      arch: { left: 27.5, top: 16.1, width: 45.4, height: 75.2, spring: .4, lobes: 6 },
+      pool: { left: 41.5, top: 58.1, width: 17.8, height: 9.7, clip: 'polygon(29.8% 0, 66.9% 0, 100% 100%, 0 100%)' },
+      title: { x: 50, y: 27 },
+      keep: { left: 27, top: 14, width: 46, height: 58 },
+    },
+  ],
+  // the drawn stand-in: its water, in percent of the drawing
+  drawnPool: { left: 38.19, top: 60, width: 23.61, height: 23.33, clip: 'polygon(31.9% 0, 68.1% 0, 100% 100%, 0 100%)' },
 };
 
 export const TRAVEL = {
@@ -30,35 +69,38 @@ export const TRAVEL = {
   weather: { low: 10, high: 25 },
 };
 
-/*  Each function card.
-    palette.bg     the deep stage colour the whole section fades to
-    palette.accent highlight colour for the theme name and details
-    palette.glow   soft light behind the card
-    particles      petals | sparkles | fireflies
-    art            an image in /public/img, or 'haldi' for the drawn artwork  */
+/*  Each celebration card.
+    palette.wash   the pastel the card and the section tint take on
+    palette.deep   a darker shade of that pastel, used for readable accents
+    art            an image in /public/img, or 'rang-lageya' for the drawn garden
+    dress          null shows "dress note on its way"  */
 export const FUNCTIONS = [
   {
-    id: 'haldi',
+    id: 'rang-lageya',
     day: 1, date: 'Sunday, 24 January',
-    name: 'Haldi',
-    theme: '',
-    about: 'Turmeric, marigolds and a lot of laughter, as family bless the couple before the big days.',
+    name: 'Carnival & Haldi',
+    theme: 'Rang Lageya',
+    about: 'A pastel garden carnival: haldi, games and music as family bless the couple before the big days.',
     time: '', venue: '', map: '',
-    dress: null, // the couple's dress note is on its way
-    palette: { bg: '#3b2405', accent: '#f6bd3a', glow: '#f08a1c', ink: '#fff3dc' },
-    particles: { type: 'petals', colors: ['#f6a821', '#f8c440', '#ee7f1a'] },
-    art: 'haldi',
+    dress: {
+      theme: 'Florals & Pastels',
+      women: 'Indo-Western dresses or suits',
+      men: 'Shirts or kurtas',
+      mood: 'Florals & pastels',
+      colors: ['#f3c6cc', '#cfbbe4', '#bfe0cb', '#bcd5ea'],
+    },
+    palette: { wash: '#f6d9dd', deep: '#86476f' },
+    art: 'rang-lageya',
   },
   {
     id: 'welcome-dinner',
-    day: 1, date: 'Sunday, 24 January',
+    day: 1, date: 'Sunday, 24 January, evening',
     name: 'Welcome Dinner',
     theme: '',
     about: 'Our first evening together. Settle in, find your people and raise a glass.',
     time: '', venue: '', map: '',
     dress: null,
-    palette: { bg: '#12261d', accent: '#e8c77e', glow: '#6c8f4a', ink: '#f6efdf' },
-    particles: { type: 'fireflies', colors: ['#ffd98a', '#fff1c2'] },
+    palette: { wash: '#d7eadc', deep: '#3d6b54' },
     art: 'welcome-dinner',
   },
   {
@@ -74,8 +116,7 @@ export const FUNCTIONS = [
       mood: 'Vibrant colours',
       colors: ['#d6285a', '#ef6f9b', '#ee7a3a', '#f2a93b'],
     },
-    palette: { bg: '#4a0a2b', accent: '#ff86ad', glow: '#d6285a', ink: '#fff0f3' },
-    particles: { type: 'petals', colors: ['#ef6f9b', '#f7a8c2', '#d6285a', '#f2a93b'] },
+    palette: { wash: '#fbdcc6', deep: '#a3452e' },
     art: 'mayra',
   },
   {
@@ -92,8 +133,7 @@ export const FUNCTIONS = [
       mood: 'Classy & glamorous',
       colors: ['#1f2350', '#5b3b8c', '#c9a24a', '#e3d4b4'],
     },
-    palette: { bg: '#0c1130', accent: '#e2c06a', glow: '#5b3b8c', ink: '#f4eee2' },
-    particles: { type: 'sparkles', colors: ['#f1d37f', '#fff4cf', '#c9a24a'] },
+    palette: { wash: '#e3d8f1', deep: '#5b4387' },
     art: 'sangeet',
   },
   {
@@ -109,8 +149,7 @@ export const FUNCTIONS = [
       mood: 'Traditional attire',
       colors: ['#b8435f', '#e79aac', '#f0b98e', '#ece0cb'],
     },
-    palette: { bg: '#420b14', accent: '#f2a7b6', glow: '#a3162b', ink: '#fff1ec' },
-    particles: { type: 'petals', colors: ['#c21f3a', '#e8798f', '#f2b7c2'] },
+    palette: { wash: '#f6d5d8', deep: '#983b50' },
     art: 'varmala',
     artPosition: '50% 100%',
   },
@@ -127,26 +166,25 @@ export const FUNCTIONS = [
       mood: 'Traditional attire',
       colors: ['#b8435f', '#e79aac', '#f0b98e', '#ece0cb'],
     },
-    palette: { bg: '#2b0912', accent: '#ecd09a', glow: '#7a1a2a', ink: '#fbf1e4' },
-    particles: { type: 'sparkles', colors: ['#f3dcaa', '#fff6de', '#e8b9a0'] },
+    palette: { wash: '#d8e5f2', deep: '#3d5d84' },
     art: 'varmala',
     artPosition: '50% 100%',
-    artVariant: 'evening', // same planner art as Varmala, mirrored and lit for the night
+    artVariant: 'evening', // same planner art as Varmala, mirrored and softened for the evening
   },
 ];
 
 export const DAY_NAMES = { 1: 'Day one', 2: 'Day two', 3: 'Day three' };
 
+/* Moments: the cursor trail (desktop) and the tap-to-reveal gallery (mobile). */
 export const MOMENTS = [
-  { src: 'cover', caption: 'Little closer to forever' },
   { src: '3w5a9840', caption: 'Sparklers by the sea' },
   { src: '3w5a9954', caption: 'Out on the water' },
-  { video: 'boat', poster: 'boat-poster', caption: 'Two months to go' },
   { src: 'img_0100', caption: 'Swept off her feet' },
+  { video: 'boat', poster: 'boat-poster', caption: 'Two months to go' },
   { src: 'img_0179', caption: 'The question' },
   { src: 'img_0163', caption: 'Red on the deck' },
+  { src: 'cover', caption: 'Little closer to forever' },
   { src: 'fifty-days', caption: 'Fifty days to go', width: 682 },
-  { src: 'img_0255', caption: 'Painted walls' },
   { src: 'img_0271', caption: 'Through the old quarter' },
   { src: 'img_0281', caption: 'Folk & friends' },
   { src: 'img_0290', caption: 'Pink lane walk' },

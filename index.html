@@ -3,30 +3,42 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Isha &amp; Aman · 24 to 26 January 2027</title>
+<title>Isha &amp; Aman · 24–26 January 2027</title>
 <meta name="description" content="Isha and Aman are getting married at Hotel Mechi Crown, Mechinagar, Nepal, from 24 to 26 January 2027. Celebrations, dress codes, travel details and RSVP.">
-<meta name="theme-color" content="#4a0a18">
-<meta property="og:title" content="Isha & Aman · 24 to 26 January 2027">
+<meta name="theme-color" content="#fbf5ec">
+<meta property="og:title" content="Isha & Aman · 24–26 January 2027">
 <meta property="og:description" content="Three days of celebration in Mechinagar, Nepal. #IAMinlove">
-<meta property="og:image" content="img/cover-1100.webp">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%235b0e1e'/%3E%3Ctext x='32' y='42' font-family='Georgia' font-size='26' text-anchor='middle' fill='%23e6c88a'%3EIA%3C/text%3E%3C/svg%3E">
+<meta property="og:image" content="img/img_0255-1100.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23fbf3e6' stroke='%23b38d50' stroke-width='2'/%3E%3Ctext x='32' y='42' font-family='Georgia' font-size='26' text-anchor='middle' fill='%23a24f36'%3EIA%3C/text%3E%3C/svg%3E">
 <script type="module" src="/src/main.js"></script>
 </head>
 <body>
 <div id="defs"></div>
 
-<!-- ===== The palace gate (opening moment) ===== -->
-<div class="gate" id="gate">
-  <div class="door l" id="doorL"></div>
-  <div class="door r" id="doorR"></div>
-  <div class="gate-copy">
-    <p class="gate-hi" lang="hi">शुभ विवाह</p>
-    <p class="gate-names">Isha <span>&amp;</span> Aman</p>
-    <p class="gate-sub">request the pleasure of your company</p>
-    <button class="seal" id="seal" type="button" aria-label="Open the invitation">
-      <span class="seal-wax" aria-hidden="true"><span>I<i>&amp;</i>A</span></span>
-    </button>
-    <p class="gate-hint">Open the invitation</p>
+<!-- ===== Opening: the royal invitation ===== -->
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+  <div id="goldDefs"></div>
+  <div class="gate-stage" id="gateStage">
+    <div class="gate-field" aria-hidden="true"></div>
+    <div class="gate-frame" aria-hidden="true">
+      <i class="c tl" id="cornerTL"></i><i class="c tr" id="cornerTR"></i><i class="c bl" id="cornerBL"></i><i class="c br" id="cornerBR"></i>
+    </div>
+    <div class="gate-arch" id="gateArch">
+      <div class="inv-centre" id="invCentre">
+        <div class="inv-copy" id="invCopy">
+          <span class="inv-mono" id="invMono"></span>
+          <p class="inv-hi" lang="hi">शुभ विवाह</p>
+          <h1 class="inv-names" id="gateTitle">Isha <span class="amp">&amp;</span> Aman</h1>
+          <p class="inv-date">24–26 January 2027</p>
+          <button class="inv-open" id="openInvite" type="button">Open Invitation</button>
+        </div>
+      </div>
+      <div class="inv-trim" id="invTrim" aria-hidden="true"></div>
+      <div class="inv-crest" id="invCrest" aria-hidden="true"></div>
+      <div class="inv-vine l" id="vineL" aria-hidden="true"></div>
+      <div class="inv-vine r" id="vineR" aria-hidden="true"></div>
+      <div class="inv-base" id="invBase" aria-hidden="true"></div>
+    </div>
   </div>
 </div>
 
@@ -41,20 +53,42 @@
 </header>
 
 <main>
-  <!-- ===== Hero ===== -->
+  <!-- ===== Hero: the garden through the arch, then the couple ===== -->
   <section class="hero" id="top" aria-label="Isha and Aman">
-    <div class="jaali" aria-hidden="true"></div>
-    <p class="hero-hi" lang="hi">शुभ विवाह</p>
-    <h1 class="hero-names">
-      <span class="n1">Isha</span>
-      <span class="amp" aria-label="and">&amp;</span>
-      <span class="n2">Aman</span>
-    </h1>
-    <div class="hero-arch" id="heroArch"></div>
-    <div class="hero-foot">
-      <p class="hero-date">24 to 26 January 2027</p>
-      <p class="hero-place">Hotel Mechi Crown, Mechinagar, Nepal</p>
-      <p class="hero-count" id="count"></p>
+    <div class="hero-stage" id="heroStage">
+      <div class="scene" id="scene">
+        <div class="garden-wrap" id="gardenWrap">
+          <div class="garden" id="garden"></div>
+        </div>
+        <div class="wall" id="wall" aria-hidden="true">
+          <div class="wall-stone"></div>
+          <div class="hole" id="hole">
+            <div class="carving" id="carving"></div>
+            <div class="bloom l" id="bloomL"></div>
+            <div class="bloom r" id="bloomR"></div>
+          </div>
+        </div>
+        <div class="hero-title" id="heroTitle">
+          <p class="hero-hi" lang="hi">शुभ विवाह</p>
+          <h2 class="hero-names">Isha <span class="amp">&amp;</span> Aman</h2>
+          <p class="hero-date" id="heroDate"></p>
+        </div>
+        <p class="scroll-cue" id="scrollCue" aria-hidden="true"><span>Scroll</span><i></i></p>
+      </div>
+
+      <div class="portrait" id="portrait">
+        <div class="portrait-veil" aria-hidden="true"></div>
+        <div class="portrait-in">
+          <div class="portrait-arch" id="portraitArch"></div>
+          <div class="portrait-text">
+            <p class="script">Little closer to forever</p>
+            <h2>Isha <span class="amp">&amp;</span> Aman</h2>
+            <p class="portrait-date" id="portraitDate"></p>
+            <p class="portrait-place">Hotel Mechi Crown, Mechinagar, Nepal</p>
+            <p class="portrait-count" id="count"></p>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -75,20 +109,20 @@
     </div>
   </section>
 
-  <!-- ===== Celebrations: the procession ===== -->
-  <section class="celebrations" id="celebrations" data-tone="stage">
-    <div class="stage-fx" aria-hidden="true">
-      <div class="stage-glow"></div>
-      <canvas class="stage-particles" id="particles"></canvas>
-    </div>
+  <!-- ===== Celebrations ===== -->
+  <section class="celebrations" id="celebrations">
+    <div class="cel-tint" aria-hidden="true"></div>
     <div class="cel-head">
-      <p class="script">Three days, six celebrations</p>
-      <h2>The celebrations</h2>
-      <p class="cel-lead">Scroll through each one for its colours and what to wear. Times and venues appear here as soon as they’re confirmed.</p>
+      <div class="cel-intro">
+        <p class="script">Three days, six celebrations</p>
+        <h2>The celebrations</h2>
+        <p class="cel-lead">Colours and what to wear for each one. Times and venues appear as they’re confirmed.</p>
+      </div>
       <button class="film-btn" type="button" id="playPlanner">
         <span class="film-thumb"><img src="img/wardrobe-poster-576.webp" alt=""></span>
-        <span><b>Watch the wardrobe planner</b><small>45 seconds, with sound</small></span>
+        <span><b>Wardrobe planner</b><small>Watch the looks · 45 sec, with sound</small></span>
       </button>
+      <nav class="jump" id="jump" aria-label="Jump to a celebration"></nav>
     </div>
     <div class="procession">
       <nav class="rail" id="rail" aria-label="Celebrations by day"></nav>
@@ -156,15 +190,16 @@
   </section>
 
   <!-- ===== Moments ===== -->
-  <section class="moments" id="moments" data-tone="dark">
-    <div class="moments-head">
-      <p class="script">Little closer to forever</p>
-      <h2>The two of us</h2>
-      <p>From sparklers on the beach to a spin across the water.</p>
+  <section class="moments" id="moments">
+    <div class="trail" id="trail">
+      <div class="moments-head">
+        <p class="script">The two of us</p>
+        <h2>Moments</h2>
+        <p class="trail-hint">Move your cursor through here</p>
+        <p class="tap-hint">Tap a card to reveal a photo</p>
+      </div>
     </div>
-    <div class="reel-wrap" id="reelWrap">
-      <div class="reel" id="reel" tabindex="0" aria-label="Photos of Isha and Aman, scroll sideways"></div>
-    </div>
+    <div class="gallery" id="gallery"></div>
     <a class="insta" id="insta" target="_blank" rel="noopener"></a>
   </section>
 
@@ -189,7 +224,7 @@
           <fieldset>
             <legend>Days you’ll attend</legend>
             <div class="checks">
-              <label><input type="checkbox" checked><span>24 Jan<small>Haldi, Welcome Dinner</small></span></label>
+              <label><input type="checkbox" checked><span>24 Jan<small>Rang Lageya, Welcome Dinner</small></span></label>
               <label><input type="checkbox" checked><span>25 Jan<small>Mayra, Sangeet</small></span></label>
               <label><input type="checkbox" checked><span>26 Jan<small>Varmala, Reception</small></span></label>
             </div>
@@ -203,11 +238,13 @@
   </section>
 </main>
 
-<footer class="foot" data-tone="dark">
+<footer class="foot">
+  <div class="foot-flora l" id="footFloraL" aria-hidden="true"></div>
+  <div class="foot-flora r" id="footFloraR" aria-hidden="true"></div>
   <div class="foot-arch" id="footArch"></div>
   <p class="script">We can’t wait to celebrate with you</p>
   <p class="foot-tag">#IAMinlove</p>
-  <p>Isha &amp; Aman, 24 to 26 January 2027</p>
+  <p class="foot-line">Isha &amp; Aman · 24–26 January 2027</p>
 </footer>
 
 <dialog class="film" id="film" aria-label="Wardrobe planner video">

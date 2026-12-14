@@ -31,6 +31,11 @@ for (const f of await readdir(src('art'))) {
   if (!/\.jpe?g$/i.test(f)) continue;
   webp(src('art', f), parse(f).name, [576], 82);
 }
+// Palace garden photographs, when supplied: artifacts/garden.* (portrait) and artifacts/garden-wide.* (landscape)
+for (const f of await readdir(src())) {
+  const m = f.match(/^(garden(?:-wide)?)\.(jpe?g|png|webp)$/i);
+  if (m) webp(src(f), m[1].toLowerCase(), [1000, 2000], 84);
+}
 webp(src('PHOTO-2026-12-14-13-49-13.jpg'), 'fifty-days', [682]);
 webp(src('PHOTO-2026-11-10-12-18-32.jpg'), 'invite-card', [1086]);
 
