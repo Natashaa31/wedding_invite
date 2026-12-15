@@ -42,5 +42,9 @@ webp(src('PHOTO-2026-11-10-12-18-32.jpg'), 'invite-card', [1086]);
 jobs.push(copyFile(src('VIDEO-2026-12-14-13-48-39.mp4'), out('media', 'wardrobe-planner.mp4')));
 jobs.push(copyFile(src('VIDEO-2026-12-14-13-48-57.mp4'), out('media', 'boat.mp4')));
 
+// Background music, when supplied
+const song = src('music', 'wedding-song.mp3');
+if (await stat(song).catch(() => null)) jobs.push(copyFile(song, out('media', 'wedding-song.mp3')));
+
 await Promise.all(jobs);
 console.log(`assets ready (${jobs.length} files checked)`);
