@@ -493,6 +493,7 @@ addEventListener('resize', () => {
 });
 
 const music = createMusic($('#music'), gsap);
+music.autoplay();          // music first: now if the browser allows it, else on the guest's first tap
 
 const skipGate = sessionStorage.getItem('gate-opened') || (location.hash && location.hash !== '#top');
 const revealHero = () => hero.classList.add('revealed');
@@ -509,7 +510,6 @@ const finishGate = () => {
 
 if (skipGate) {
   gate.remove();
-  music.show();             // a return visit: no tap to start from, so the music waits for the control
   heroIn.progress(1);
   revealHero();
   shower?.start();
@@ -530,11 +530,10 @@ if (skipGate) {
   const open = () => {
     if (opened) return;
     opened = true;
-    // Start the song inside this tap, as the garden transition begins: browsers only allow sound
-    // from a guest's gesture. If it's blocked or fails, the invitation opens anyway and the
-    // control offers a retry.
+    // Start the song inside this tap, as the garden transition begins (if it isn't playing
+    // already): browsers allow sound from a guest's gesture. If it fails, the invitation opens
+    // anyway and the control offers a retry.
     music.start();
-    music.show();
     sessionStorage.setItem('gate-opened', '1');
     gate.classList.add('opening');
     if (reduce) {
