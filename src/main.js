@@ -1,7 +1,8 @@
 import '@fontsource-variable/cormorant-garamond/wght.css';
 import '@fontsource-variable/cormorant-garamond/wght-italic.css';
-import '@fontsource-variable/jost/wght.css';
-import '@fontsource-variable/jost/wght-italic.css';
+import '@fontsource/libre-caslon-text/400.css';
+import '@fontsource/libre-caslon-text/400-italic.css';
+import '@fontsource/libre-caslon-text/700.css';
 import '@fontsource/great-vibes/400.css';
 import '@fontsource/tiro-devanagari-hindi/400.css';
 import './styles.css';
@@ -12,7 +13,7 @@ import Lenis from 'lenis';
 
 import { COUPLE, GARDEN, TRAVEL, FUNCTIONS, DAY_NAMES, MOMENTS } from './data.js';
 import {
-  defs, archFrame, archMaskUrl, archCarving, archBlooms, gardenArt, rangLageyaArt,
+  defs, archFrame, archMaskUrl, archCarving, archBlooms, gardenArt,
   florals, goldSprig,
 } from './art.js';
 import { bouquetArt, bowArt, sealArt, pressedVineArt, pressedSprayArt, showerSprites } from './invite-art.js';
@@ -118,9 +119,7 @@ $$('.sec-head .script, .moments-head .script').forEach(el => el.insertAdjacentHT
 
 /* ---------------- Celebrations ---------------- */
 const tbc = t => `<span class="tbc">${t}</span>`;
-const artFor = f => f.art === 'rang-lageya'
-  ? rangLageyaArt()
-  : img(f.art, 576, `Illustration for the ${f.name}`, `loading="lazy" style="object-position:${f.artPosition || '50% 100%'}"`);
+const artFor = f => img(f.art, 576, `Illustration for the ${f.name}`, `loading="lazy" style="object-position:${f.artPosition || '50% 100%'}"`);
 
 $('#deck').innerHTML = FUNCTIONS.map((f, i) => `
   <article class="fn" id="fn-${f.id}" data-i="${i}" aria-labelledby="fn-${f.id}-theme fn-${f.id}-name"
@@ -170,56 +169,118 @@ $('#docs').innerHTML = TRAVEL.documents.map(d => `<li>${esc(d)}</li>`).join('');
 $('#notAccepted').textContent = TRAVEL.notAccepted;
 $('#tLow').textContent = `${TRAVEL.weather.low}°`;
 $('#tHigh').textContent = `${TRAVEL.weather.high}°C`;
-$('#hotelMap').innerHTML = TRAVEL.hotelMap
-  ? `<a class="map-link" href="${esc(TRAVEL.hotelMap)}" target="_blank" rel="noopener">Open the hotel in Maps</a>`
-  : `<span class="map-link off">Map pin coming soon</span>`;
+{
+  const [lat, lng] = TRAVEL.hotelCoords;
+  $('#mapFrame').src = `https://maps.google.com/maps?q=${encodeURIComponent(TRAVEL.hotel + ', ' + TRAVEL.hotelPlace)}&ll=${lat},${lng}&z=15&output=embed`;
+  $('#mapOpen').href = TRAVEL.hotelMap;
+  $('#mapDirections').href = `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`;
+}
 
-/* ---------------- Moments: gallery (tap to reveal on touch screens) ---------------- */
-const coverArt = n => `<svg viewBox="0 0 60 86" aria-hidden="true" focusable="false"><path d="M2 84V30Q6 6 30 2 54 6 58 30V84" fill="none" stroke="currentColor" stroke-width="1"/><path d="M8 84V32Q12 12 30 8 48 12 52 32V84" fill="none" stroke="currentColor" stroke-width=".6" opacity=".6"/><text x="30" y="56" text-anchor="middle">${n}</text></svg>`;
-$('#gallery').innerHTML = MOMENTS.map((m, i) => {
-  const media = m.video
-    ? `${img(m.poster, 576, '', 'loading="lazy"')}<button class="play" type="button" data-video="media/${m.video}.mp4" aria-label="Play video: ${esc(m.caption)}"><span></span></button>`
-    : m.width ? img(m.src, m.width, m.caption, 'loading="lazy"')
-      : photo(m.src, m.caption, '(max-width: 700px) 46vw, 24vw', 'loading="lazy"');
-  const cover = finePointer ? '' : `<button class="cover" type="button" aria-label="Reveal photo ${i + 1}: ${esc(m.caption)}">
-      <span class="cover-art">${coverArt(String(i + 1).padStart(2, '0'))}</span><span class="cover-label">Tap to reveal</span></button>`;
-  return `<figure class="tile${finePointer ? ' open' : ''}"><div class="ph"><div class="ph-media">${media}</div>${cover}</div><figcaption>${esc(m.caption)}</figcaption></figure>`;
-}).join('') + (finePointer ? '' : `<button class="reveal-all" type="button" id="revealAll">Reveal them all</button>`);
+/* ---------------- Moments: carousel ----------------
+   The current photo sits large in the centre as a print; its neighbours fan out
+   behind it. Arrows, dots, swipe, arrow keys, or a click on a side print move it. */
+{
+  const car = $('#carousel'), stage = $('#carStage'), cap = $('#carCap');
+  const n = MOMENTS.length;
+  stage.innerHTML = MOMENTS.map((m, i) => {
+    const media = m.video
+      ? `${img(m.poster, 576, '', 'draggable="false"')}<button class="play" type="button" data-video="media/${m.video}.mp4" aria-label="Play video: ${esc(m.caption)}"><span></span></button>`
+      : m.width ? img(m.src, m.width, m.caption, 'draggable="false"')
+        : photo(m.src, m.caption, '(max-width: 700px) 72vw, 420px', `draggable="false"${i > 2 && i < n - 2 ? ' loading="lazy"' : ''}`);
+    return `<figure class="slide" data-i="${i}" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${n}: ${esc(m.caption)}"><div class="print">${media}</div></figure>`;
+  }).join('');
+  $('#carDots').innerHTML = MOMENTS.map((m, i) => `<button type="button" data-go="${i}" aria-label="Show photo ${i + 1}: ${esc(m.caption)}"></button>`).join('');
+  const slides = $$('.slide', stage), dots = $$('#carDots button');
 
-const reveal = (tile, x = 50, y = 50) => {
-  if (tile.classList.contains('open')) return;
-  tile.style.setProperty('--rx', x + '%');
-  tile.style.setProperty('--ry', y + '%');
-  tile.classList.add('open');
-  const cover = $('.cover', tile);
-  const done = () => {
-    cover?.remove();
-    ($('.play', tile) || tile).focus?.({ preventScroll: true });
+  let active = 0, first = true, slow = false, lastMove = Date.now();
+  const offset = i => { let d = ((i - active) % n + n) % n; if (d > n / 2) d -= n; return d; };
+  const layout = () => {
+    const narrow = innerWidth < 700;
+    const sw = slides[0].offsetWidth;
+    const reach = narrow ? 1 : 2;
+    slides.forEach((s, i) => {
+      const d = offset(i), a = Math.abs(d);
+      const shown = a <= reach;
+      const x = Math.sign(d) * (a === 0 ? 0 : sw * (narrow ? .78 : .66) + (a - 1) * sw * .5);
+      const props = {
+        x, y: a * 18, rotation: d * 3.5, scale: 1 - Math.min(a, 3) * .14,
+        opacity: shown ? (a === 0 ? 1 : a === 1 ? .9 : .55) : 0,
+        zIndex: 10 - a,
+      };
+      gsap.to(s, { ...props, duration: first || reduce ? 0 : slow ? 1.6 : .8, ease: slow ? 'power2.inOut' : 'power3.out', overwrite: true });
+      s.classList.toggle('is-active', d === 0);
+      s.setAttribute('aria-hidden', d !== 0);
+      s.style.pointerEvents = shown ? '' : 'none';
+      $$('button', s).forEach(b => { b.tabIndex = d === 0 ? 0 : -1; });
+      if (d !== 0) $('video', s)?.pause();
+    });
+    dots.forEach((b, i) => b.setAttribute('aria-current', i === active));
+    cap.textContent = MOMENTS[active].caption;
+    first = false;
   };
-  reduce ? done() : setTimeout(done, 700);
-};
-$('#gallery').addEventListener('click', e => {
-  const c = e.target.closest('.cover');
-  if (c) {
-    const r = c.getBoundingClientRect();
-    const x = e.clientX ? ((e.clientX - r.left) / r.width) * 100 : 50;
-    const y = e.clientY ? ((e.clientY - r.top) / r.height) * 100 : 50;
-    reveal(c.closest('.tile'), x, y);
-    return;
-  }
-  if (e.target.closest('#revealAll')) {
-    $$('.tile').forEach((t, i) => setTimeout(() => reveal(t), reduce ? 0 : i * 90));
-    e.target.closest('#revealAll').remove();
-    return;
-  }
-  const b = e.target.closest('.play');
-  if (!b) return;
-  const v = document.createElement('video');
-  v.src = b.dataset.video; v.controls = true; v.playsInline = true; v.autoplay = true;
-  b.parentElement.replaceChildren(v);
-  v.play().catch(() => {});
-});
-$$('.tile').forEach(t => t.setAttribute('tabindex', '-1'));
+  const go = (i, auto = false) => { active = ((i % n) + n) % n; slow = auto; lastMove = Date.now(); layout(); };
+  layout();
+  addEventListener('resize', () => { first = true; layout(); });
+
+  // Moves on by itself every few seconds, slowly; holds still while someone is looking closely.
+  const toggle = $('#carPause');
+  let paused = reduce, inView = false, hovering = false, focused = false;
+  const setPaused = p => {
+    paused = p;
+    toggle.setAttribute('aria-label', p ? 'Play slideshow' : 'Pause slideshow');
+    toggle.classList.toggle('is-paused', p);
+  };
+  setPaused(paused);
+  if (reduce) toggle.hidden = true;
+  toggle.addEventListener('click', () => setPaused(!paused));
+  new IntersectionObserver(([e]) => { inView = e.isIntersecting; }, { threshold: .4 }).observe(stage);
+  car.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hovering = true; });
+  car.addEventListener('pointerleave', () => { hovering = false; });
+  car.addEventListener('focusin', e => { focused = e.target !== toggle; });
+  car.addEventListener('focusout', () => { focused = false; });
+  setInterval(() => {
+    const video = slides[active].querySelector('video');
+    if (paused || !inView || hovering || focused || document.hidden || (video && !video.paused)) return;
+    if (Date.now() - lastMove >= 4800) go(active + 1, true);
+  }, 500);
+
+  $('#carPrev').addEventListener('click', () => go(active - 1));
+  $('#carNext').addEventListener('click', () => go(active + 1));
+  $('#carDots').addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) go(+b.dataset.go); });
+  car.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(active - 1); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(active + 1); }
+  });
+
+  // swipe / drag; a tap on a side print brings it forward
+  let sx = 0, sy = 0, dragging = false, moved = false;
+  stage.addEventListener('pointerdown', e => {
+    if (e.button) return;
+    dragging = true; moved = false; sx = e.clientX; sy = e.clientY;
+  });
+  stage.addEventListener('pointermove', e => {
+    if (dragging && Math.abs(e.clientX - sx) > 8 && Math.abs(e.clientX - sx) > Math.abs(e.clientY - sy)) moved = true;
+  });
+  addEventListener('pointerup', e => {
+    if (!dragging) return;
+    dragging = false;
+    const dx = e.clientX - sx;
+    if (moved && Math.abs(dx) > 40) go(active + (dx < 0 ? 1 : -1));
+  });
+  stage.addEventListener('click', e => {
+    if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; return; }
+    const s = e.target.closest('.slide');
+    if (!s) return;
+    const i = +s.dataset.i;
+    if (i !== active) { e.preventDefault(); go(i); return; }
+    const b = e.target.closest('.play');
+    if (!b) return;
+    const v = document.createElement('video');
+    v.src = b.dataset.video; v.controls = true; v.playsInline = true; v.autoplay = true;
+    b.parentElement.replaceChildren(v);
+    v.play().catch(() => {});
+  }, true);
+}
 
 /* ---------------- Moments: cursor trail (desktop) ---------------- */
 if (finePointer && !reduce) {

@@ -186,13 +186,25 @@
             <h3>Where you’ll stay</h3>
             <p class="stay-name">Hotel Mechi Crown</p>
             <p>Mechinagar, Nepal. Room details will follow with the official invitation.</p>
-            <span id="hotelMap"></span>
           </div>
         </div>
         <div class="panel weather">
           <h3>What to pack</h3>
           <p class="temp"><span id="tLow"></span><i>to</i><span id="tHigh"></span></p>
           <p>Days may be warm while evenings get chilly, so bring a shawl or jacket for the night functions. The looks above are a guide: wear what makes you comfortable.</p>
+        </div>
+      </div>
+
+      <div class="map-band">
+        <iframe class="map-frame" id="mapFrame" title="Map showing Hotel Mechi Crown in Mechinagar, Nepal" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <div class="map-card">
+          <p class="script">Find us here</p>
+          <h3>Hotel Mechi Crown</h3>
+          <p class="map-addr">Mechinagar, Jhapa, Nepal. About an hour’s drive from Siliguri, just across the border.</p>
+          <div class="map-actions">
+            <a class="btn" id="mapOpen" target="_blank" rel="noopener">Open in Google Maps</a>
+            <a class="btn ghost" id="mapDirections" target="_blank" rel="noopener">Get directions</a>
+          </div>
         </div>
       </div>
     </div>
@@ -205,10 +217,21 @@
         <p class="script">The two of us</p>
         <h2>Moments</h2>
         <p class="trail-hint">Move your cursor through here</p>
-        <p class="tap-hint">Tap a card to reveal a photo</p>
+        <p class="tap-hint">Swipe through a few of our favourites</p>
       </div>
     </div>
-    <div class="gallery" id="gallery"></div>
+    <div class="carousel" id="carousel" role="region" aria-roledescription="carousel" aria-label="Photos of Isha and Aman" tabindex="0">
+      <div class="car-stage" id="carStage"></div>
+      <div class="car-bar">
+        <button class="car-btn" id="carPrev" type="button" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <p class="car-cap" id="carCap" aria-live="polite"></p>
+        <button class="car-btn" id="carNext" type="button" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+      <div class="car-foot">
+        <div class="car-dots" id="carDots"></div>
+        <button class="car-pause" id="carPause" type="button" aria-label="Pause slideshow"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M9 6v12M15 6v12"/><path class="i-play" d="M8 5.5v13l11-6.5z"/></svg></button>
+      </div>
+    </div>
     <a class="insta" id="insta" target="_blank" rel="noopener"></a>
   </section>
 

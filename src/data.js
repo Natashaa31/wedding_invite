@@ -62,7 +62,8 @@ export const TRAVEL = {
   checkIn: '1:00 PM',
   hotel: 'Hotel Mechi Crown',
   hotelPlace: 'Mechinagar, Nepal',
-  hotelMap: '',
+  hotelMap: 'https://www.google.com/maps/place/Hotel+Mechi+Crown/@26.6612205,88.1103187,1016m/data=!3m2!1e3!4b1!4m9!3m8!1s0x39e5b3bf417998d1:0xec636da0a84115e5!5m2!4m1!1i2!8m2!3d26.6612205!4d88.1103187!16s%2Fg%2F11dyx70r6x',
+  hotelCoords: [26.6612205, 88.1103187],
   borderHours: '6:30 AM to 7:30 PM',
   documents: ['Voter ID card', 'Passport', 'Birth certificate'],
   notAccepted: 'Aadhaar card is not accepted as a travel document',
@@ -72,7 +73,7 @@ export const TRAVEL = {
 /*  Each celebration card.
     palette.wash   the pastel the card and the section tint take on
     palette.deep   a darker shade of that pastel, used for readable accents
-    art            an image in /public/img, or 'rang-lageya' for the drawn garden
+    art            an illustration in /public/img (from artifacts/art)
     dress          null shows "dress note on its way"  */
 export const FUNCTIONS = [
   {
@@ -90,7 +91,8 @@ export const FUNCTIONS = [
       colors: ['#f3c6cc', '#cfbbe4', '#bfe0cb', '#bcd5ea'],
     },
     palette: { wash: '#f6d9dd', deep: '#86476f' },
-    art: 'rang-lageya',
+    art: 'haldi',
+    artPosition: '50% 70%',
   },
   {
     id: 'welcome-dinner',
