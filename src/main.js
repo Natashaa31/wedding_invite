@@ -12,7 +12,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 import { createMusic } from './music.js';
 
-import { COUPLE, GARDEN, TRAVEL, FUNCTIONS, DAY_NAMES, MOMENTS } from './data.js';
+import { COUPLE, GARDEN, TRAVEL, FUNCTIONS, DAY_NAMES, MOMENTS, HUNT } from './data.js';
 import {
   defs, archFrame, archMaskUrl, archCarving, archBlooms, gardenArt,
   florals, goldSprig,
@@ -113,7 +113,7 @@ $('#heroDate').textContent = COUPLE.dates;
 $('#portraitDate').textContent = COUPLE.dates;
 $('#portraitArch').innerHTML = archFrame(
   photo(COUPLE.portrait, 'Isha and Aman laughing together against a painted wall', '(max-width: 900px) 70vw, 34vw', `style="object-position:${esc(COUPLE.portraitFocus)}" loading="eager"`));
-$('#footArch').innerHTML = archFrame('');
+$('#footArch').innerHTML = archFrame('<img class="foot-logo" src="img/logo-400.png" alt="Isha and Aman’s monogram" width="400" height="355" loading="lazy">');
 $('#footFloraL').innerHTML = florals({ w: 260, h: 220, s: 41, tone: 'blush' });
 $('#footFloraR').innerHTML = florals({ w: 260, h: 220, s: 17, tone: 'lilac' });
 $$('.sec-head .script, .moments-head .script').forEach(el => el.insertAdjacentHTML('afterend', goldSprig()));
@@ -134,7 +134,7 @@ $('#deck').innerHTML = FUNCTIONS.map((f, i) => `
         <h3 class="fn-name" id="fn-${f.id}-name">${esc(f.name)}</h3>
         <p class="fn-about">${esc(f.about)}</p>
         <dl class="fn-facts">
-          <div><dt>Time</dt><dd>${f.time ? esc(f.time) : tbc('To be confirmed')}</dd></div>
+          <div><dt>Time</dt><dd>${f.time ? [].concat(f.time).map(esc).join('<br>') : tbc('To be confirmed')}</dd></div>
           <div><dt>Venue</dt><dd>${f.venue ? esc(f.venue) : tbc('To be confirmed')}${f.map ? `<br><a href="${esc(f.map)}" target="_blank" rel="noopener">Open in Maps</a>` : ''}</dd></div>
         </dl>
         <div class="fn-dress">
@@ -158,10 +158,10 @@ let lastDay = 0;
 $('#rail').innerHTML = FUNCTIONS.map(f => {
   const head = f.day !== lastDay ? `<p class="rail-day">${DAY_NAMES[f.day]}, ${esc(shortDate(f))}</p>` : '';
   lastDay = f.day;
-  return `${head}<a href="#fn-${f.id}" data-id="${f.id}">${esc(f.theme && f.id === 'rang-lageya' ? f.theme : f.name)}</a>`;
+  return `${head}<a href="#fn-${f.id}" data-id="${f.id}">${esc(f.id === 'rang-lageya' ? f.theme : f.shortName || f.name)}</a>`;
 }).join('') + `<button class="rail-planner" type="button" data-planner>Wardrobe planner</button>`;
 $('#jump').innerHTML = FUNCTIONS.map(f =>
-  `<a href="#fn-${f.id}" style="--c-wash:${f.palette.wash};--c-deep:${f.palette.deep}"><small>${esc(shortDate(f))}</small>${esc(f.id === 'rang-lageya' ? f.theme : f.name)}</a>`).join('');
+  `<a href="#fn-${f.id}" style="--c-wash:${f.palette.wash};--c-deep:${f.palette.deep}"><small>${esc(shortDate(f))}</small>${esc(f.id === 'rang-lageya' ? f.theme : f.shortName || f.name)}</a>`).join('');
 
 /* ---------------- Travel ---------------- */
 $('#borderHoursA').textContent = `Open ${TRAVEL.borderHours}`;
@@ -322,17 +322,6 @@ $('#insta').innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3"
     : today <= end ? 'The celebrations are on' : 'Thank you for celebrating with us';
 }
 
-/* ---------------- RSVP ---------------- */
-if (COUPLE.rsvpUrl) {
-  $('#rsvpBox').innerHTML = `<a class="btn" href="${esc(COUPLE.rsvpUrl)}" target="_blank" rel="noopener">RSVP online</a>`;
-} else {
-  $('#rsvpForm').addEventListener('submit', e => {
-    e.preventDefault();
-    const n = e.target.name.value.trim();
-    $('#rsvpMsg').textContent = `Thank you${n ? ', ' + n : ''}. RSVPs aren’t open yet, so this wasn’t sent. Please reply again once the official invitation arrives.`;
-  });
-}
-
 /* ---------------- Wardrobe planner film ---------------- */
 const film = $('#film'), filmVideo = $('#filmVideo');
 const openFilm = () => {
@@ -367,6 +356,42 @@ document.addEventListener('click', e => {
 /* ---------------- Nav ---------------- */
 const nav = $('#nav');
 const setScrolled = () => nav.toggleAttribute('data-scrolled', scrollY > 30);
+/* ---------------- The #IAMinlove photo hunt ---------------- */
+{
+  const KEY = 'iaminlove-photo-hunt';
+  const all = HUNT.days.flatMap(d => d.missions.map(m => m.id));
+  const load = () => { try { return new Set(JSON.parse(localStorage.getItem(KEY)) || []); } catch { return new Set(); } };
+  const done = load();
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify([...done])); } catch { /* private browsing: ticks last this visit */ } };
+
+  $('#huntIntro').textContent = HUNT.intro;
+  $('#huntDays').innerHTML = HUNT.days.map((d, i) => `
+    <section class="hunt-day" aria-labelledby="hunt-day-${i}" style="--d-wash:${d.palette.wash};--d-deep:${d.palette.deep}">
+      <h4 id="hunt-day-${i}"><span class="hunt-date">${esc(d.date)}</span><span class="hunt-events">${esc(d.events)}</span></h4>
+      <ul>${d.missions.map(m => `
+        <li><label class="mission">
+          <input type="checkbox" data-id="${esc(m.id)}"${done.has(m.id) ? ' checked' : ''}>
+          <span class="mission-tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9"/></svg></span>
+          <span class="mission-text"><b>${esc(m.name)}</b><span>${esc(m.text)}</span></span>
+        </label></li>`).join('')}
+      </ul>
+    </section>`).join('');
+
+  const count = () => {
+    const n = all.filter(id => done.has(id)).length;
+    $('#huntCount').textContent = n === all.length ? `${n} of ${all.length} complete. Every mission done!` : `${n} of ${all.length} complete`;
+    $('#huntBar').style.width = `${(n / all.length) * 100}%`;
+    $('#hunt').classList.toggle('all-done', n === all.length);
+  };
+  $('#huntDays').addEventListener('change', e => {
+    const id = e.target.dataset?.id;
+    if (!id) return;
+    e.target.checked ? done.add(id) : done.delete(id);
+    save(); count();
+  });
+  count();
+}
+
 addEventListener('scroll', setScrolled, { passive: true }); setScrolled();
 
 /* ---------------- Celebrations: the tint follows the card on screen ---------------- */

@@ -4,3 +4,5 @@ dist/
 # generated from /artifacts by scripts/prepare-assets.mjs
 public/img/
 public/media/
+public/favicon.png
+public/apple-touch-icon.png

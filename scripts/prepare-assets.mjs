@@ -39,8 +39,41 @@ for (const f of await readdir(src())) {
 webp(src('PHOTO-2026-12-14-13-49-13.jpg'), 'fifty-days', [682]);
 webp(src('PHOTO-2026-11-10-12-18-32.jpg'), 'invite-card', [1086]);
 
-jobs.push(copyFile(src('VIDEO-2026-12-14-13-48-39.mp4'), out('media', 'wardrobe-planner.mp4')));
+// The wardrobe planner video: artifacts/wardrobe-planner.mp4 (or the original export's name)
+const planner = (await readdir(src())).find(f => /^wardrobe-planner\.mp4$/i.test(f)) || 'VIDEO-2026-12-14-13-48-39.mp4';
+jobs.push(copyFile(src(planner), out('media', 'wardrobe-planner.mp4')));
+// The footer photo: artifacts/footer.* (also used in the Moments gallery)
+const footerSrc = (await readdir(src())).find(f => /^footer\.(jpe?g|png|webp)$/i.test(f));
+if (footerSrc) webp(src(footerSrc), 'footer', [640, 1100], 76);
 jobs.push(copyFile(src('VIDEO-2026-12-14-13-48-57.mp4'), out('media', 'boat.mp4')));
+
+// The couple's logo: artifacts/logo.* on a flat background. The background is keyed out to
+// transparency (so it sits on any colour), trimmed to the artwork, then sized for the page and
+// the favicons. Proportions are kept throughout.
+const logoSrc = (await readdir(src())).find(f => /^logo\.(jpe?g|png|webp)$/i.test(f));
+if (logoSrc) jobs.push((async () => {
+  const from = src(logoSrc);
+  if (await fresh(from, out('img', 'logo-400.png'))) return;
+  const { data, info } = await sharp(from).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+  const bg = [data[0], data[1], data[2]];                 // the corner pixel is the background
+  const rgba = Buffer.alloc(info.width * info.height * 4);
+  for (let i = 0, j = 0; i < data.length; i += 3, j += 4) {
+    const d = Math.hypot(data[i] - bg[0], data[i + 1] - bg[1], data[i + 2] - bg[2]);
+    const a = Math.min(1, Math.max(0, (d - 4) / 46));      // soft edge, so the strokes stay smooth
+    for (let c = 0; c < 3; c++) rgba[j + c] = a ? Math.round(Math.min(255, Math.max(0, bg[c] + (data[i + c] - bg[c]) / a))) : 0;
+    rgba[j + 3] = Math.round(a * 255);
+  }
+  const cut = await sharp(rgba, { raw: { width: info.width, height: info.height, channels: 4 } }).png().toBuffer();
+  const trimmed = await sharp(cut).trim({ threshold: 1 }).png().toBuffer();
+  await Promise.all([
+    ...[120, 400].map(w => sharp(trimmed).resize({ width: w }).png({ compressionLevel: 9 }).toFile(out('img', `logo-${w}.png`))),
+    // favicons: the mark centred on a square, transparent for tabs, cream for home screens
+    sharp(trimmed).resize(64, 64, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } }).png().toFile(out('favicon.png')),
+    sharp(trimmed).resize(140, 140, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } })
+      .extend({ top: 20, bottom: 20, left: 20, right: 20, background: { r: bg[0], g: bg[1], b: bg[2], alpha: 1 } })
+      .flatten({ background: { r: bg[0], g: bg[1], b: bg[2] } }).png().toFile(out('apple-touch-icon.png')),
+  ]);
+})());
 
 // Background music, when supplied
 const song = src('music', 'wedding-song.mp3');

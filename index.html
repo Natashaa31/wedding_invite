@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Isha &amp; Aman · 24–26 January 2027</title>
-<meta name="description" content="Isha and Aman are getting married at Hotel Mechi Crown, Mechinagar, Nepal, from 24 to 26 January 2027. Celebrations, dress codes, travel details and RSVP.">
+<meta name="description" content="Isha and Aman are getting married at Hotel Mechi Crown, Mechinagar, Nepal, from 24 to 26 January 2027. Celebrations, dress codes and travel details.">
 <meta name="theme-color" content="#fbf5ec">
 <!-- Link previews (WhatsApp, iMessage, Instagram, Facebook, X, Slack). __SITE_URL__ is filled in at build time: see vite.config.js -->
 <meta property="og:type" content="website">
@@ -21,7 +21,9 @@
 <meta name="twitter:title" content="Isha &amp; Aman · 24–26 January 2027">
 <meta name="twitter:description" content="You're invited to three days of celebration in Mechinagar, Nepal. #IAMinlove">
 <meta name="twitter:image" content="__SITE_URL__og-image.jpg">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23fbf3e6' stroke='%23b38d50' stroke-width='2'/%3E%3Ctext x='32' y='42' font-family='Georgia' font-size='26' text-anchor='middle' fill='%23a24f36'%3EIA%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="alternate icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23fbf3e6' stroke='%23b38d50' stroke-width='2'/%3E%3Ctext x='32' y='42' font-family='Georgia' font-size='26' text-anchor='middle' fill='%23a24f36'%3EIA%3C/text%3E%3C/svg%3E">
 <script type="module" src="/src/main.js"></script>
 </head>
 <body>
@@ -31,6 +33,7 @@
 <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
   <div class="gate-strip" id="gateStrip">
     <div class="strip-top">
+      <img class="strip-logo" src="img/logo-120.png" srcset="img/logo-120.png 120w, img/logo-400.png 400w" sizes="80px" alt="" width="120" height="107">
       <p class="inv-hi" lang="hi">शुभ विवाह</p>
       <h1 class="inv-names" id="gateTitle">Isha <span class="amp">&amp;</span> Aman</h1>
     </div>
@@ -64,12 +67,11 @@
 <canvas class="shower" id="shower" aria-hidden="true"></canvas>
 
 <header class="nav" id="nav">
-  <a class="mono" href="#top" aria-label="Isha and Aman, back to top">I<i>&amp;</i>A</a>
+  <a class="mono" href="#top" aria-label="Isha and Aman, back to top"><img src="img/logo-120.png" alt="" width="120" height="107"></a>
   <nav aria-label="Sections">
     <a href="#celebrations">Celebrations</a>
     <a href="#travel">Travel</a>
     <a href="#moments">Moments</a>
-    <a href="#rsvp" class="nav-rsvp">RSVP</a>
   </nav>
 </header>
 
@@ -149,11 +151,11 @@
       <div class="cel-intro">
         <p class="script">Three days, six celebrations</p>
         <h2>The celebrations</h2>
-        <p class="cel-lead">Colours and what to wear for each one. Times and venues appear as they’re confirmed.</p>
+        <p class="cel-lead">When, where, and what to wear for each one.</p>
       </div>
       <button class="film-btn" type="button" id="playPlanner">
         <span class="film-thumb"><img src="img/wardrobe-poster-576.webp" alt=""></span>
-        <span><b>Wardrobe planner</b><small>Watch the looks · 45 sec, with sound</small></span>
+        <span><b>Wardrobe planner</b><small>Watch the looks · 1 min, with sound</small></span>
       </button>
       <nav class="jump" id="jump" aria-label="Jump to a celebration"></nav>
     </div>
@@ -209,7 +211,7 @@
           <div>
             <h3>Where you’ll stay</h3>
             <p class="stay-name">Hotel Mechi Crown</p>
-            <p>Mechinagar, Nepal. Room details will follow with the official invitation.</p>
+            <p>Mechinagar, Nepal. Room details will be provided at the venue.</p>
           </div>
         </div>
         <div class="panel weather">
@@ -256,45 +258,31 @@
         <button class="car-pause" id="carPause" type="button" aria-label="Pause slideshow"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M9 6v12M15 6v12"/><path class="i-play" d="M8 5.5v13l11-6.5z"/></svg></button>
       </div>
     </div>
+
+    <!-- The #IAMinlove photo hunt: tap to tick, saved on this device (missions in src/data.js) -->
+    <div class="hunt" id="hunt" aria-labelledby="huntTitle">
+      <header class="hunt-head">
+        <p class="script">Play along</p>
+        <h3 id="huntTitle">The <span class="hunt-tag">#IAMinlove</span> Photo Hunt</h3>
+        <p class="hunt-intro" id="huntIntro"></p>
+        <div class="hunt-progress">
+          <p class="hunt-count" id="huntCount" aria-live="polite"></p>
+          <div class="hunt-bar" aria-hidden="true"><i id="huntBar"></i></div>
+        </div>
+      </header>
+      <div class="hunt-days" id="huntDays"></div>
+      <p class="hunt-fine">Your ticks are saved on this device. No sign-in, nothing uploaded.</p>
+    </div>
+
     <a class="insta" id="insta" target="_blank" rel="noopener"></a>
   </section>
 
-  <!-- ===== RSVP ===== -->
-  <section class="rsvp" id="rsvp">
-    <div class="rsvp-in">
-      <header class="sec-head">
-        <p class="script">Kindly reply</p>
-        <h2>Will you join us?</h2>
-        <p>Let us know who’s coming and which days you’ll be with us. RSVPs open with the official invitation.</p>
-      </header>
-      <div id="rsvpBox">
-        <form id="rsvpForm" class="rsvp-form" novalidate>
-          <p class="notice">This is a preview. RSVPs aren’t switched on yet, so nothing you enter here is sent.</p>
-          <div class="two">
-            <label>Your name<input name="name" autocomplete="name"></label>
-            <label>Phone or email<input name="contact" autocomplete="email"></label>
-          </div>
-          <label>Guests in your party
-            <select name="guests"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select>
-          </label>
-          <fieldset>
-            <legend>Days you’ll attend</legend>
-            <div class="checks">
-              <label><input type="checkbox" checked><span>24 Jan<small>Rang Lageya, Welcome Dinner</small></span></label>
-              <label><input type="checkbox" checked><span>25 Jan<small>Mayra, Sangeet</small></span></label>
-              <label><input type="checkbox" checked><span>26 Jan<small>Varmala, Reception</small></span></label>
-            </div>
-          </fieldset>
-          <label>Dietary needs or a note for the couple<textarea name="note" rows="3"></textarea></label>
-          <button class="btn" type="submit">Send RSVP</button>
-          <p class="rsvp-msg" id="rsvpMsg" role="status"></p>
-        </form>
-      </div>
-    </div>
-  </section>
 </main>
 
 <footer class="foot">
+  <div class="foot-photo" aria-hidden="true">
+    <img src="img/footer-1100.webp" srcset="img/footer-640.webp 640w, img/footer-1100.webp 1009w" sizes="100vw" alt="" loading="lazy">
+  </div>
   <div class="foot-flora l" id="footFloraL" aria-hidden="true"></div>
   <div class="foot-flora r" id="footFloraR" aria-hidden="true"></div>
   <div class="foot-arch" id="footArch"></div>
