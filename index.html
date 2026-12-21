@@ -259,19 +259,40 @@
       </div>
     </div>
 
-    <!-- The #IAMinlove photo hunt: tap to tick, saved on this device (missions in src/data.js) -->
+    <!-- The #IAMinlove photo hunt: six optional ideas, and guest uploads to private storage
+         (ideas in src/data.js, uploads in src/photo-upload.js and api/photos/) -->
     <div class="hunt" id="hunt" aria-labelledby="huntTitle">
       <header class="hunt-head">
         <p class="script">Play along</p>
-        <h3 id="huntTitle">The <span class="hunt-tag">#IAMinlove</span> Photo Hunt</h3>
+        <h3 id="huntTitle"><span class="hunt-tag">#IAMinlove</span> Photo Hunt</h3>
         <p class="hunt-intro" id="huntIntro"></p>
-        <div class="hunt-progress">
-          <p class="hunt-count" id="huntCount" aria-live="polite"></p>
-          <div class="hunt-bar" aria-hidden="true"><i id="huntBar"></i></div>
-        </div>
+        <input type="file" id="upInput" class="sr-only" multiple accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif" tabindex="-1" aria-hidden="true">
+        <button type="button" class="btn hunt-upload" id="upPick">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M5 15v3.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V15"/></svg>
+          Upload photos
+        </button>
+        <p class="hunt-note">No account needed · up to 20 photos at a time · only the couple can see them</p>
       </header>
+
+      <div class="up-panel" id="upPanel" hidden>
+        <fieldset class="up-days">
+          <legend>Which day? <small>(optional)</small></legend>
+          <label><input type="radio" name="upDay" value="any-day" checked><span>Any day</span></label>
+          <label><input type="radio" name="upDay" value="jan-24"><span>24 Jan</span></label>
+          <label><input type="radio" name="upDay" value="jan-25"><span>25 Jan</span></label>
+          <label><input type="radio" name="upDay" value="jan-26"><span>26 Jan</span></label>
+        </fieldset>
+        <ul class="up-list" id="upList" aria-label="Photos to upload"></ul>
+        <p class="up-status" id="upStatus" role="status" aria-live="polite"></p>
+        <div class="up-actions">
+          <button type="button" class="btn" id="upGo" hidden>Upload</button>
+          <button type="button" class="btn ghost" id="upRetryAll" hidden>Try all again</button>
+          <button type="button" class="btn ghost" id="upMore">Add more</button>
+          <button type="button" class="up-clear" id="upClear" hidden>Clear list</button>
+        </div>
+      </div>
+
       <div class="hunt-days" id="huntDays"></div>
-      <p class="hunt-fine">Your ticks are saved on this device. No sign-in, nothing uploaded.</p>
     </div>
 
     <a class="insta" id="insta" target="_blank" rel="noopener"></a>

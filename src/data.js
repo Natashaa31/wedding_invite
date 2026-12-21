@@ -198,36 +198,33 @@ export const MOMENTS = [
   { src: 'img_0290', caption: 'Pink lane walk' },
 ];
 
-/* The #IAMinlove photo hunt, under Moments. Ticks are saved on the guest's device only.
-   Changing an id resets that mission for anyone who already ticked it. */
+/* The #IAMinlove photo hunt, under Moments: six optional photo ideas, by day.
+   Guests can upload any photo, not only these (see src/photo-upload.js). */
 export const HUNT = {
-  intro: 'Nine photo missions. Three wedding days. Share your favourites with #IAMinlove.',
+  intro: 'Pick any idea, or share a favourite from the wedding.',
   days: [
     {
-      date: '24 Jan', events: 'Carnival & Haldi / Welcome Dinner',
+      date: '24 January', events: 'Carnival & Haldi / Welcome Dinner',
       palette: { wash: '#f6d9dd', deep: '#86476f' },
-      missions: [
-        { id: 'pastel-plot-twist', name: 'The Pastel Plot Twist', text: 'Find three people dressed like scoops of strawberry, pistachio, and blueberry ice cream. Pose together like a triple scoop.' },
-        { id: 'haldi-evidence', name: 'Haldi Evidence', text: 'Catch the face someone makes the instant they realise the next dab of haldi is coming for them.' },
-        { id: 'royal-family-portrait', name: 'The Royal Family Portrait', text: 'At dinner, get your table to pose like a very serious royal family. One person has to be dramatically offended.' },
+      ideas: [
+        'Find your pastel twin and take a selfie together.',
+        'Take a group photo at your dinner table.',
       ],
     },
     {
-      date: '25 Jan', events: 'Mayra / Sangeet followed by Tilak',
+      date: '25 January', events: 'Mayra / Sangeet followed by Tilak',
       palette: { wash: '#e3d8f1', deep: '#5b4387' },
-      missions: [
-        { id: 'mayra-side-eye', name: 'The Mayra Side-Eye', text: 'Spot two relatives having an entire conversation with just one look. Catch the look or get them to recreate it.' },
-        { id: 'sangeet-album-cover', name: 'Sangeet Album Cover', text: 'Grab three people, find the best lighting, and pose like you’re about to drop the wedding’s biggest hit.' },
-        { id: 'dance-floor-plot-twist', name: 'The Dance Floor Plot Twist', text: 'Catch the person who said “I’m not dancing tonight” doing the most on the dance floor.' },
+      ideas: [
+        'Take a photo with a relative you rarely get to see.',
+        'Grab a dance-floor selfie with your Sangeet crew.',
       ],
     },
     {
-      date: '26 Jan', events: 'Baraat / Varmala / Reception & Pheras',
+      date: '26 January', events: 'Wedding Day',
       palette: { wash: '#f6d5d8', deep: '#983b50' },
-      missions: [
-        { id: 'baraat-formation', name: 'Baraat Formation', text: 'Get three dancers mid-move in the same frame: one pointing at the sky, one doing shoulder moves, and one completely in their own world.' },
-        { id: 'varmala-reaction-cam', name: 'Varmala Reaction Cam', text: 'When the garlands go on, turn your camera toward the crowd and catch the person celebrating like India just won a final.' },
-        { id: 'one-photo-we-forgot', name: 'The One Photo We Forgot', text: 'At the reception, find someone you’ve spent all weekend with but somehow have zero photos with. Take the most dramatic reunion picture possible.' },
+      ideas: [
+        'Take a group selfie during the Baraat.',
+        'Get one last dressed-up photo together at the reception.',
       ],
     },
   ],

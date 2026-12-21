@@ -6,3 +6,7 @@ public/img/
 public/media/
 public/favicon.png
 public/apple-touch-icon.png
+# secrets: Vercel env vars pulled for local dev
+.env*.local
+.env
+.vercel

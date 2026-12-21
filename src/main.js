@@ -11,6 +11,7 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 import { createMusic } from './music.js';
+import { initPhotoUpload } from './photo-upload.js';
 
 import { COUPLE, GARDEN, TRAVEL, FUNCTIONS, DAY_NAMES, MOMENTS, HUNT } from './data.js';
 import {
@@ -357,40 +358,13 @@ document.addEventListener('click', e => {
 const nav = $('#nav');
 const setScrolled = () => nav.toggleAttribute('data-scrolled', scrollY > 30);
 /* ---------------- The #IAMinlove photo hunt ---------------- */
-{
-  const KEY = 'iaminlove-photo-hunt';
-  const all = HUNT.days.flatMap(d => d.missions.map(m => m.id));
-  const load = () => { try { return new Set(JSON.parse(localStorage.getItem(KEY)) || []); } catch { return new Set(); } };
-  const done = load();
-  const save = () => { try { localStorage.setItem(KEY, JSON.stringify([...done])); } catch { /* private browsing: ticks last this visit */ } };
-
-  $('#huntIntro').textContent = HUNT.intro;
-  $('#huntDays').innerHTML = HUNT.days.map((d, i) => `
-    <section class="hunt-day" aria-labelledby="hunt-day-${i}" style="--d-wash:${d.palette.wash};--d-deep:${d.palette.deep}">
-      <h4 id="hunt-day-${i}"><span class="hunt-date">${esc(d.date)}</span><span class="hunt-events">${esc(d.events)}</span></h4>
-      <ul>${d.missions.map(m => `
-        <li><label class="mission">
-          <input type="checkbox" data-id="${esc(m.id)}"${done.has(m.id) ? ' checked' : ''}>
-          <span class="mission-tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9"/></svg></span>
-          <span class="mission-text"><b>${esc(m.name)}</b><span>${esc(m.text)}</span></span>
-        </label></li>`).join('')}
-      </ul>
-    </section>`).join('');
-
-  const count = () => {
-    const n = all.filter(id => done.has(id)).length;
-    $('#huntCount').textContent = n === all.length ? `${n} of ${all.length} complete. Every mission done!` : `${n} of ${all.length} complete`;
-    $('#huntBar').style.width = `${(n / all.length) * 100}%`;
-    $('#hunt').classList.toggle('all-done', n === all.length);
-  };
-  $('#huntDays').addEventListener('change', e => {
-    const id = e.target.dataset?.id;
-    if (!id) return;
-    e.target.checked ? done.add(id) : done.delete(id);
-    save(); count();
-  });
-  count();
-}
+$('#huntIntro').textContent = HUNT.intro;
+$('#huntDays').innerHTML = HUNT.days.map((d, i) => `
+  <section class="hunt-day" aria-labelledby="hunt-day-${i}" style="--d-wash:${d.palette.wash};--d-deep:${d.palette.deep}">
+    <h4 id="hunt-day-${i}"><span class="hunt-date">${esc(d.date)}</span><span class="hunt-events">${esc(d.events)}</span></h4>
+    <ul>${d.ideas.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
+  </section>`).join('');
+initPhotoUpload($('#hunt'));
 
 addEventListener('scroll', setScrolled, { passive: true }); setScrolled();
 

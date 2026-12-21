@@ -613,40 +613,75 @@ button { font: inherit; color: inherit; }
 .play span { width: 62px; height: 62px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .9); display: grid; place-items: center; backdrop-filter: blur(6px); background: rgba(255, 250, 243, .22); }
 .play span::before { content: ''; border-left: 16px solid #fff; border-top: 10px solid transparent; border-bottom: 10px solid transparent; margin-left: 4px; }
 /* ---------- The #IAMinlove photo hunt ---------- */
-.hunt { position: relative; max-width: 1240px; margin: clamp(70px, 9vw, 120px) auto 0; padding: 0 var(--pad); }
-.hunt-head { text-align: center; display: grid; justify-items: center; margin-bottom: clamp(30px, 4vw, 48px); }
+.hunt { position: relative; max-width: 1120px; margin: clamp(70px, 9vw, 120px) auto 0; padding: 0 var(--pad); }
+.hunt-head { text-align: center; display: grid; justify-items: center; margin-bottom: clamp(26px, 3.5vw, 40px); }
 .hunt-head .script { margin: 0; }
 .hunt-head h3 { font: 500 clamp(34px, 4.4vw, 54px)/1.05 var(--serif); color: var(--terra); margin: .1em 0 .3em; }
 .hunt-tag { font-style: italic; color: var(--gold-d); white-space: nowrap; }
-.hunt-intro { max-width: 32em; margin: 0 0 22px; color: var(--muted); font-size: clamp(17px, 1.5vw, 20px); }
-.hunt-progress { display: grid; justify-items: center; gap: 10px; width: min(320px, 80vw); }
-.hunt-count { margin: 0; font: 600 15px/1.2 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--gold-d); }
-.hunt-bar { width: 100%; height: 6px; border-radius: 99px; background: rgba(179, 141, 80, .2); overflow: hidden; }
-.hunt-bar i { display: block; height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, var(--gold-l), var(--gold), var(--terra)); transition: width .6s var(--ease); }
-.hunt.all-done .hunt-count { color: var(--terra); }
+.hunt-intro { max-width: 30em; margin: 0 0 20px; color: var(--muted); font-size: clamp(17px, 1.5vw, 20px); }
+.btn.hunt-upload { justify-self: center; gap: 10px; }
+.hunt-upload svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.hunt-upload:focus-visible { outline: 2px solid var(--gold-d); outline-offset: 4px; }
+.hunt-note { margin: 12px 0 0; font: italic 500 15px var(--serif); color: var(--muted); }
 
-.hunt-days { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2vw, 28px); align-items: start; }
-.hunt-day { background: rgba(255, 250, 243, .78); border: 1px solid var(--line); border-radius: 10px; padding: 22px clamp(16px, 1.6vw, 22px) 18px; box-shadow: 0 18px 40px -28px rgba(132, 64, 43, .45); }
-.hunt-day h4 { display: grid; gap: 4px; margin: 0 0 14px; padding-bottom: 14px; border-bottom: 1px solid var(--line); font-weight: 400; }
-.hunt-date { font: 600 13px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--d-deep); }
-.hunt-events { font: 500 21px/1.2 var(--serif); color: var(--ink); }
-.hunt-day ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-.mission { position: relative; display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 12px; align-items: start; padding: 14px 14px 14px 12px; border-radius: 8px; border: 1px solid transparent; cursor: pointer; transition: background .3s, border-color .3s; -webkit-tap-highlight-color: transparent; }
-.mission:hover { background: rgba(255, 255, 255, .6); border-color: var(--line); }
-.mission input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-.mission-tick { width: 26px; height: 26px; margin-top: 2px; border-radius: 50%; border: 1.5px solid var(--gold); background: var(--paper); display: grid; place-items: center; transition: background .3s, border-color .3s, transform .3s var(--ease); }
-.mission-tick svg { width: 16px; height: 16px; fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 20; stroke-dashoffset: 20; transition: stroke-dashoffset .35s var(--ease) .05s; }
-.mission-text { display: grid; gap: 4px; }
-.mission-text b { font: 600 20px/1.2 var(--serif); color: var(--ink); }
-.mission-text span { font-size: 15px; line-height: 1.5; color: var(--muted); }
-.mission input:checked ~ .mission-tick { background: var(--d-deep); border-color: var(--d-deep); transform: scale(1.06); }
-.mission input:checked ~ .mission-tick svg { stroke-dashoffset: 0; }
-.mission:has(input:checked) { background: var(--d-wash); border-color: color-mix(in srgb, var(--d-deep) 22%, transparent); }
-.mission input:checked ~ .mission-text b { color: var(--d-deep); }
-.mission input:focus-visible ~ .mission-tick { outline: 2px solid var(--terra); outline-offset: 3px; }
-.hunt-fine { margin: 22px 0 0; text-align: center; font: italic 500 16px var(--serif); color: var(--muted); }
+.hunt-days { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 22px); }
+.hunt-day { background: rgba(255, 250, 243, .78); border: 1px solid var(--line); border-top: 3px solid var(--d-deep); border-radius: 10px; padding: 18px 20px 16px; box-shadow: 0 18px 40px -30px rgba(132, 64, 43, .45); }
+.hunt-day h4 { display: grid; gap: 4px; margin: 0 0 10px; font-weight: 400; }
+.hunt-date { font: 600 12px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--d-deep); }
+.hunt-events { font: 500 20px/1.2 var(--serif); color: var(--ink); }
+.hunt-day ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.hunt-day li { position: relative; padding: 0 0 0 20px; font-size: 15.5px; line-height: 1.5; color: var(--muted); }
+.hunt-day li::before { content: ''; position: absolute; left: 2px; top: .62em; width: 7px; height: 7px; transform: rotate(45deg); background: var(--d-deep); opacity: .75; }
+
+/* the upload panel: appears once photos are picked */
+.up-panel { max-width: 640px; margin: 0 auto clamp(30px, 4vw, 44px); padding: 18px clamp(14px, 2.4vw, 24px) 20px; background: rgba(255, 250, 243, .9); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 22px 48px -32px rgba(132, 64, 43, .5); }
+.up-days { border: 0; margin: 0 0 14px; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.up-days legend { float: left; margin-right: 6px; font: italic 500 17px var(--serif); color: var(--ink); }
+.up-days legend small { color: var(--muted); font-size: .85em; }
+.up-days label { position: relative; cursor: pointer; }
+.up-days input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.up-days span { display: inline-flex; align-items: center; min-height: 38px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--gold-l); font-size: 14px; color: var(--ink); background: var(--paper); transition: background .25s, color .25s, border-color .25s; }
+.up-days input:checked + span { background: var(--terra); border-color: var(--terra); color: var(--paper); }
+.up-days input:focus-visible + span { outline: 2px solid var(--gold-d); outline-offset: 2px; }
+.up-days input:disabled + span { opacity: .6; }
+.up-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; max-height: min(52svh, 440px); overflow-y: auto; }
+.up-item { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto auto; align-items: center; gap: 12px; padding: 8px 6px 8px 8px; border-radius: 8px; background: #fff; border: 1px solid var(--line); }
+.up-thumb { position: relative; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 6px; overflow: hidden; background: var(--peach); }
+.up-ext { font-size: 10px; letter-spacing: .08em; color: var(--terra); }
+.up-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.up-meta { display: grid; gap: 3px; min-width: 0; }
+.up-name { font-size: 14px; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.up-sub { font-size: 12.5px; color: var(--muted); }
+.up-bar { height: 4px; border-radius: 99px; background: rgba(179, 141, 80, .18); overflow: hidden; }
+.up-bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--gold-l), var(--gold)); transition: width .3s; }
+.up-item[data-state="saved"] .up-bar i { background: #5f8f6e; }
+.up-item[data-state="saved"] .up-state { color: #3e7351; font-weight: 600; }
+.up-item[data-state="saved"] .up-state::before { content: '✓ '; }
+.up-item[data-state="failed"] { border-color: rgba(162, 79, 54, .45); background: #fff7f3; }
+.up-item[data-state="failed"] .up-state { color: var(--terra); font-weight: 600; }
+.up-item[data-state="failed"] .up-bar { visibility: hidden; }
+.up-item[data-state="checking"] .up-bar i { animation: upPulse 1s ease-in-out infinite alternate; }
+@keyframes upPulse { from { opacity: .45; } }
+.up-retry { min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--terra); background: transparent; color: var(--terra); font-size: 13px; cursor: pointer; white-space: nowrap; }
+.up-retry:hover { background: var(--terra); color: var(--paper); }
+.up-remove { width: 36px; height: 36px; border-radius: 50%; border: 0; background: transparent; color: var(--muted); font-size: 22px; line-height: 1; cursor: pointer; }
+.up-remove:hover { background: var(--sand); }
+.up-status { margin: 14px 0 0; min-height: 1.4em; font: italic 500 17px/1.4 var(--serif); color: var(--muted); text-align: center; }
+.up-status[data-tone="ok"] { color: #3e7351; font-style: normal; font-weight: 600; }
+.up-status[data-tone="warn"] { color: var(--terra); }
+.up-actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; margin-top: 12px; }
+.up-actions .btn { min-height: 46px; padding: 10px 24px; font-size: 15px; }
+.up-clear { border: 0; background: none; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; font-size: 14px; cursor: pointer; padding: 10px; }
+.up-panel.busy .up-actions { display: none; }
+.up-panel [hidden], .hunt [hidden] { display: none !important; }  /* .btn sets display, which would beat the hidden attribute */
 @media (max-width: 900px) {
   .hunt-days { grid-template-columns: minmax(0, 1fr); max-width: 560px; margin: 0 auto; }
+}
+@media (max-width: 480px) {
+  .up-item { grid-template-columns: 44px minmax(0, 1fr) auto; }
+  .up-thumb { width: 44px; height: 44px; }
+  .up-retry { grid-column: 2 / -1; justify-self: start; }
+  .up-remove { grid-column: 3; grid-row: 1; }
 }
 
 .insta { position: relative; display: flex; width: fit-content; align-items: center; gap: 12px; margin: clamp(36px, 5vw, 56px) auto 0; padding: 12px 26px; border-radius: 999px; border: 1px solid var(--gold); color: var(--terra); text-decoration: none; font-size: 16px; letter-spacing: .03em; transition: background .3s, color .3s; }
@@ -752,7 +787,7 @@ button { font: inherit; color: inherit; }
   .portrait-in { opacity: 1; }
   .portrait-arch { width: min(70vw, 380px); }
   .ph-media { transition: none; }
-  .hunt-bar i, .mission-tick, .mission-tick svg { transition: none; }
+  .up-bar i { transition: none; animation: none !important; }
   .trail { min-height: 0 !important; cursor: auto !important; }
   .trail-hint { display: none !important; }
 }
