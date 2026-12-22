@@ -12,6 +12,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 import { createMusic } from './music.js';
 import { initPhotoUpload } from './photo-upload.js';
+import { initRoad } from './road.js';
 
 import { COUPLE, GARDEN, TRAVEL, FUNCTIONS, DAY_NAMES, MOMENTS, HUNT } from './data.js';
 import {
@@ -437,6 +438,9 @@ if (!reduce) {
     .fromTo('#portraitArch .arch-pic img', { scale: 1.16 }, { scale: 1, duration: .45 }, .42)
     .to({}, { duration: .3 }, .7);
 }
+
+/* ---------------- The Road to Us: the scroll-driven drive after the portrait ---------------- */
+initRoad({ reduce });
 
 /* ---------------- Hero entrance: the names fade in once the garden is there ---------------- */
 const heroIn = gsap.timeline({ paused: true });

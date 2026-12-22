@@ -39,6 +39,17 @@ for (const f of await readdir(src())) {
 webp(src('PHOTO-2026-12-14-13-49-13.jpg'), 'fifty-days', [682]);
 webp(src('PHOTO-2026-11-10-12-18-32.jpg'), 'invite-card', [1086]);
 
+// "The Road to Us": artifacts/car-journey/. The two street scenes (.webp or .png) share one
+// road line; the car keeps its transparency and is only resized, never retouched.
+const roadDir = src('car-journey');
+const roadFiles = await readdir(roadDir).catch(() => []);
+for (const [base, name] of [['scene-1-mangalam-residency', 'road-mangalam'], ['scene-2-green-valley', 'road-green-valley']]) {
+  const f = roadFiles.find(x => new RegExp(`^${base}\\.(webp|png|jpe?g)$`, 'i').test(x));
+  if (f) webp(join(roadDir, f), name, [1680], 84);
+}
+const carFile = roadFiles.find(x => /^wedding-car\.(png|webp)$/i.test(x));
+if (carFile) webp(join(roadDir, carFile), 'road-car', [1400], 90);
+
 // The wardrobe planner video: artifacts/wardrobe-planner.mp4 (or the original export's name)
 const planner = (await readdir(src())).find(f => /^wardrobe-planner\.mp4$/i.test(f)) || 'VIDEO-2026-12-14-13-48-39.mp4';
 jobs.push(copyFile(src(planner), out('media', 'wardrobe-planner.mp4')));

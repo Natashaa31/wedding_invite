@@ -359,6 +359,54 @@ button { font: inherit; color: inherit; }
 .portrait-count b { font: 500 1.5em var(--serif); color: var(--terra); margin-right: .2em; }
 
 /* ---------------- Letter ---------------- */
+/* ===== The Road to Us =====
+   Each stop is a "world" in the scenes' own pixels (1680 × 944). Both scenes share the same
+   road line, so the car sits at the same height and scale in each: wheels on y = 905.
+   Without motion (or before scripts run) the two stops are stills in the page flow; with
+   motion, .drive turns the section into a sticky stage that the scroll drives. */
+.road { position: relative; z-index: 1; background: var(--paper); padding: clamp(70px, 9vw, 120px) var(--pad); border-top: 1px solid var(--line); }
+.road-stage { max-width: 1100px; margin: 0 auto; display: grid; gap: clamp(20px, 3vw, 32px); }
+.road-head { font: 400 clamp(40px, 5vw, 64px)/1.1 var(--script); color: var(--gold-d); text-align: center; margin: 0; }
+.road-stop { position: relative; margin: 0; overflow: hidden; border-radius: 14px; box-shadow: 0 18px 40px -24px rgba(58, 42, 37, .45); }
+.road-world { position: relative; width: 100%; aspect-ratio: 1680 / 944; }
+.road-scene { display: block; width: 100%; height: 100%; }
+.road-car { position: absolute; left: calc(var(--x) / 1680 * 100%); top: calc(676 / 944 * 100%); width: calc(605 / 1680 * 100%); isolation: isolate; }
+.road-car img { display: block; width: 100%; height: auto; }
+.road-car::before { content: ''; position: absolute; z-index: -1; left: 5%; right: 3%; bottom: 2.2%; height: 8%; border-radius: 50%; background: radial-gradient(closest-side, rgba(40, 32, 36, .42), rgba(40, 32, 36, 0)); }
+.road-label { position: absolute; left: 12px; top: 12px; z-index: 2; display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px 6px 9px; border-radius: 999px; background: rgba(255, 250, 243, .92); box-shadow: 0 4px 14px -6px rgba(58, 42, 37, .4); font: 600 clamp(13px, 1.2vw, 15px)/1.2 var(--sans); letter-spacing: .04em; color: var(--terra-d); }
+.road-label svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.road-names { margin: 0; text-align: center; font: 500 clamp(26px, 3.2vw, 40px)/1.2 var(--serif); color: var(--ink); }
+.road-names .amp { font-family: var(--script); color: var(--gold-d); }
+.road-dot { margin: 0 .2em; color: var(--gold); }
+.road-tag { color: var(--terra); font-style: italic; }
+@media (max-width: 700px) {
+  /* stills on phones: crop in on each entrance so the gate, the sign and the couple read */
+  .road-world { width: 156%; margin-left: var(--shift); }
+}
+
+.road.drive { height: 300svh; padding: 0; }
+.road.drive .road-stage { position: sticky; top: 0; height: 100svh; max-width: none; display: block; overflow: hidden; background: var(--paper); }
+.road.drive .road-stop { position: absolute; inset: 0; border-radius: 0; box-shadow: none; }
+.road.drive .road-world { position: absolute; left: 0; top: 0; width: 1680px; height: 944px; margin: 0; aspect-ratio: auto; transform-origin: 0 0; will-change: transform; }
+.road.drive .road-car { will-change: transform; }
+.road.drive .road-stop.two {
+  -webkit-mask-image: linear-gradient(90deg, #000 calc(var(--wipe, 0%) - 16%), transparent var(--wipe, 0%));
+          mask-image: linear-gradient(90deg, #000 calc(var(--wipe, 0%) - 16%), transparent var(--wipe, 0%));
+}
+.road.drive .road-stop .road-label { display: none; }
+.road.drive .road-live { z-index: 4; top: calc(var(--nav-h) + 14px); left: var(--pad); }
+.road.drive .road-head, .road.drive .road-names { position: absolute; z-index: 3; left: 50%; translate: -50% 0; width: max-content; max-width: calc(100% - 2 * var(--pad)); }
+.road.drive .road-head { top: calc(var(--nav-h) + 4px); }
+.road.drive .road-names { top: calc(var(--nav-h) + clamp(70px, 9vw, 96px)); opacity: 0; padding: .2em .8em; }
+.road.drive .road-head::before, .road.drive .road-names::before { content: ''; position: absolute; z-index: -1; inset: -30% -18%; background: radial-gradient(closest-side, rgba(255, 250, 243, .9), rgba(255, 250, 243, .55) 60%, rgba(255, 250, 243, 0)); }
+/* soft paper edge above the scene (under the nav, and where a phone's band begins) */
+.road.drive .road-stage::before { content: ''; position: absolute; z-index: 2; left: 0; right: 0; top: max(0px, var(--band-top, 0px)); height: calc(var(--nav-h) + 50px); background: linear-gradient(var(--paper), rgba(255, 250, 243, 0)); pointer-events: none; }
+/* phones and tall screens: the scene is a band across the middle, text above and below it */
+.road.drive .road-stage.band .road-live { top: calc(var(--band-top) + 14px); left: 12px; }
+.road.drive .road-stage.band .road-head { top: auto; bottom: calc(100% - var(--band-top) + 6px); }
+.road.drive .road-stage.band .road-names { top: calc(var(--band-bottom) + 14px); }
+.road.drive .road-stage.band::after { content: ''; position: absolute; z-index: 2; left: 0; right: 0; top: calc(var(--band-bottom) - 26px); height: 28px; background: linear-gradient(rgba(255, 250, 243, 0), var(--paper)); pointer-events: none; }
+
 .letter { background: var(--paper); padding: clamp(90px, 13vw, 170px) var(--pad); border-top: 1px solid var(--line); }
 .letter-in { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: clamp(40px, 8vw, 120px); align-items: end; }
 .letter-note p:not(.script) { font-family: var(--serif); font-weight: 500; font-size: clamp(23px, 2.3vw, 31px); line-height: 1.45; max-width: 28em; }
