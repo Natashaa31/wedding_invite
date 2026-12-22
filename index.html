@@ -127,24 +127,38 @@
     </div>
   </section>
 
-  <!-- ===== The Road to Us: scroll to drive from Mangalam Residency to Green Valley ===== -->
+  <!-- ===== The Road to Us: scroll to drive from Mangalam Residency to Green Valley.
+       With motion: the panorama pans behind the car (wheels turning, dupatta fluttering).
+       Reduced motion: the two entrances as stills, cropped from the same panorama.
+       Stills: --cx/--cw = the crop (panorama px), --x = the car's left edge. ===== -->
   <section class="road" id="road" aria-labelledby="roadTitle">
     <div class="road-stage" id="roadStage">
       <h2 class="road-head" id="roadTitle">The Road to Us</h2>
-      <figure class="road-stop" id="roadStop1" style="--x:500; --shift:-24.4%">
+      <figure class="road-stop" id="roadStop1" style="--cx:0; --cw:900; --pcx:60; --pcw:720; --x:185">
         <div class="road-world">
-          <img class="road-scene" src="img/road-mangalam-1680.webp" width="1680" height="944" alt="Watercolour of the gate of Mangalam Residency, with Isha and Aman in a cream convertible parked on the road outside" loading="lazy" decoding="async">
+          <img class="road-scene" src="img/road-panorama-2172.webp" width="2172" height="724" alt="Watercolour of the gate of Mangalam Residency, with Isha and Aman in a cream convertible on the road outside" loading="lazy" decoding="async">
           <span class="road-car"><img src="img/road-car-1400.webp" width="1400" height="564" alt="" loading="lazy" decoding="async"></span>
         </div>
         <figcaption class="road-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11A6.5 6.5 0 0 1 18.5 10c0 4.8-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>Mangalam Residency</figcaption>
       </figure>
-      <figure class="road-stop two" id="roadStop2" style="--x:626; --shift:-16%">
+      <figure class="road-stop" id="roadStop2" style="--cx:1180; --cw:992; --pcx:1250; --pcw:600; --x:1310">
         <div class="road-world">
-          <img class="road-scene" src="img/road-green-valley-1680.webp" width="1680" height="944" alt="Watercolour of the Green Valley entrance, with Isha and Aman stopped in their convertible just past the Green Valley sign" loading="lazy" decoding="async">
+          <img class="road-scene" src="img/road-panorama-2172.webp" width="2172" height="724" alt="Watercolour of the Green Valley entrance, with Isha and Aman stopped in their convertible beneath the Green Valley sign" loading="lazy" decoding="async">
           <span class="road-car"><img src="img/road-car-1400.webp" width="1400" height="564" alt="" loading="lazy" decoding="async"></span>
         </div>
         <figcaption class="road-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11A6.5 6.5 0 0 1 18.5 10c0 4.8-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>Green Valley</figcaption>
       </figure>
+      <div class="road-pan" id="roadPan" aria-hidden="true">
+        <div class="road-track" id="roadTrack">
+          <img class="road-street" src="img/road-panorama-2172.webp" width="2172" height="724" alt="" loading="lazy" decoding="async">
+          <div class="road-car road-car-pan" id="roadCar">
+            <canvas class="road-dupatta" id="roadDupatta"></canvas>
+            <img class="road-wheel" src="img/road-wheel-0.webp" alt="" loading="lazy" decoding="async">
+            <img class="road-wheel" src="img/road-wheel-1.webp" alt="" loading="lazy" decoding="async">
+            <img class="road-body" src="img/road-car-body.webp" width="1400" height="564" alt="" loading="lazy" decoding="async">
+          </div>
+        </div>
+      </div>
       <p class="road-names" id="roadNames">Isha <span class="amp">&amp;</span> Aman <span class="road-dot" aria-hidden="true">·</span> <span class="road-tag">#IAMinlove</span></p>
     </div>
   </section>

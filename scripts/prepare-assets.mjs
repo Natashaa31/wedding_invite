@@ -39,16 +39,24 @@ for (const f of await readdir(src())) {
 webp(src('PHOTO-2026-12-14-13-49-13.jpg'), 'fifty-days', [682]);
 webp(src('PHOTO-2026-11-10-12-18-32.jpg'), 'invite-card', [1086]);
 
-// "The Road to Us": artifacts/car-journey/. The two street scenes (.webp or .png) share one
-// road line; the car keeps its transparency and is only resized, never retouched.
+// "The Road to Us": artifacts/car-journey/. The panorama is the one street the scroll pans along;
+// the car is used whole for the stills, and split into body, wheels and dupatta for the drive
+// (scripts/road-car.mjs: the parts are only lifted out, never repainted).
 const roadDir = src('car-journey');
 const roadFiles = await readdir(roadDir).catch(() => []);
-for (const [base, name] of [['scene-1-mangalam-residency', 'road-mangalam'], ['scene-2-green-valley', 'road-green-valley']]) {
-  const f = roadFiles.find(x => new RegExp(`^${base}\\.(webp|png|jpe?g)$`, 'i').test(x));
-  if (f) webp(join(roadDir, f), name, [1680], 84);
-}
+const panorama = roadFiles.find(x => /^journey-panorama\.(png|webp|jpe?g)$/i.test(x));
+if (panorama) webp(join(roadDir, panorama), 'road-panorama', [2172], 86);
 const carFile = roadFiles.find(x => /^wedding-car\.(png|webp)$/i.test(x));
-if (carFile) webp(join(roadDir, carFile), 'road-car', [1400], 90);
+if (carFile) {
+  webp(join(roadDir, carFile), 'road-car', [1400], 90);
+  jobs.push((async () => {
+    const from = [join(roadDir, carFile), join(root, 'scripts', 'road-car.mjs'), join(root, 'src', 'road-car-parts.js')];
+    const to = out('img', 'road-car-body.webp');
+    if ((await Promise.all(from.map(f => fresh(f, to)))).every(Boolean)) return;
+    const { buildCarLayers } = await import('./road-car.mjs');
+    await buildCarLayers(from[0], out('img'));
+  })());
+}
 
 // The wardrobe planner video: artifacts/wardrobe-planner.mp4 (or the original export's name)
 const planner = (await readdir(src())).find(f => /^wardrobe-planner\.mp4$/i.test(f)) || 'VIDEO-2026-12-14-13-48-39.mp4';
