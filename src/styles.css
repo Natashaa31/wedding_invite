@@ -36,9 +36,11 @@
   --nav-h: 64px;
   --pad: max(5vw, 20px);
   --ease: cubic-bezier(.22, .7, .15, 1);
-
-  transition: --fn-wash 1.1s var(--ease), --fn-deep 1.1s var(--ease);
 }
+/* The Celebrations tint (--fn-wash, --fn-deep) is set and eased only on the two elements that
+   use it. On the page root, every frame of the fade restyled the whole page, which made phones
+   stutter through Celebrations. */
+.cel-tint, .rail { transition: --fn-wash 1.1s var(--ease), --fn-deep 1.1s var(--ease); }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-padding-top: var(--nav-h); -webkit-text-size-adjust: 100%; }
@@ -218,6 +220,8 @@ button { font: inherit; color: inherit; }
   transition: background-color .5s, box-shadow .5s;
 }
 .nav[data-scrolled] { background: rgba(251, 245, 236, .88); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 1px 0 rgba(179, 141, 80, .3); }
+/* touch screens: a live blur behind the bar is redone on every scrolled frame; a near-solid bar looks the same */
+@media (hover: none) { .nav[data-scrolled] { background: rgba(251, 245, 236, .97); backdrop-filter: none; -webkit-backdrop-filter: none; } }
 .mono { display: block; flex: none; line-height: 0; text-decoration: none; }
 .mono img { height: 42px; width: auto; }
 .nav nav { margin-left: auto; display: flex; align-items: center; gap: clamp(4px, 1.6vw, 20px); overflow-x: auto; scrollbar-width: none; }
@@ -278,11 +282,12 @@ button { font: inherit; color: inherit; }
   100% { transform: translate(-50%, -50%) scale(1.25, .42); opacity: 0; }
 }
 .shimmer {
-  position: absolute; inset: 0; opacity: .7; mix-blend-mode: screen;
+  position: absolute; left: 0; right: 0; top: -60px; bottom: 0; opacity: .7; mix-blend-mode: screen;
   background: repeating-linear-gradient(180deg, transparent 0 14px, rgba(255, 255, 255, .28) 14px 15.5px, transparent 15.5px 30px);
   animation: shimmer 7s linear infinite;
 }
-@keyframes shimmer { to { background-position: 0 60px; } }
+/* moved by transform (one 60 px step = two stripes), so the water never repaints */
+@keyframes shimmer { to { transform: translateY(60px); } }
 
 .wall { position: absolute; inset: 0; pointer-events: none; transform-origin: 50% calc(var(--hole-top) + var(--ah) * .55); }
 .wall-stone {

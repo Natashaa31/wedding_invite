@@ -4,12 +4,20 @@
 
 export function createShower(canvas, sprites) {
   const ctx = canvas.getContext('2d');
+  // Each sprite is drawn once into a small bitmap and the bitmap is what gets drawn every frame:
+  // drawing the SVG itself is re-rendered on each call by some browsers (Safari, so every iPhone),
+  // which made the shower a steady drain while scrolling.
+  const SPRITE = 96;                    // px: the largest petal is ~40 css px at 2x
   const imgs = [];
   const weights = [];
   sprites.forEach(s => {
     const im = new Image();
+    const bmp = document.createElement('canvas');
+    bmp.width = bmp.height = SPRITE;
+    bmp.ready = false;
+    im.onload = () => { bmp.getContext('2d').drawImage(im, 0, 0, SPRITE, SPRITE); bmp.ready = true; };
     im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(s.svg);
-    imgs.push(im);
+    imgs.push(bmp);
     weights.push(s.w);
   });
   const total = weights.reduce((a, b) => a + b, 0);
@@ -77,7 +85,7 @@ export function createShower(canvas, sprites) {
       p.y += p.vy * dt;
       p.rot += p.vr * dt; p.flip += p.vf * dt;
       if (p.y > H + 60 || p.x < -200 || p.x > W + 200) { items.splice(i, 1); continue; }
-      if (!p.img.complete || !p.img.naturalWidth) continue;
+      if (!p.img.ready) continue;
       ctx.save();
       ctx.globalAlpha = p.alpha;
       ctx.translate(p.x, p.y);

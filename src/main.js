@@ -370,7 +370,7 @@ initPhotoUpload($('#hunt'));
 addEventListener('scroll', setScrolled, { passive: true }); setScrolled();
 
 /* ---------------- Celebrations: the tint follows the card on screen ---------------- */
-const root = document.documentElement;
+const tinted = $$('.cel-tint, #rail');   // the only things that use the tint
 const themeMeta = $('meta[name=theme-color]');
 const railLinks = $$('#rail a');
 let current = -1;
@@ -379,8 +379,7 @@ const activate = i => {
   if (i === current) return;
   current = i;
   const f = FUNCTIONS[i];
-  root.style.setProperty('--fn-wash', f.palette.wash);
-  root.style.setProperty('--fn-deep', f.palette.deep);
+  tinted.forEach(el => { el.style.setProperty('--fn-wash', f.palette.wash); el.style.setProperty('--fn-deep', f.palette.deep); });
   themeMeta.content = f.palette.wash;
   railLinks.forEach(a => a.setAttribute('aria-current', a.dataset.id === f.id));
 };
