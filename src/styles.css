@@ -779,7 +779,11 @@ button { font: inherit; color: inherit; }
 .foot .script { position: relative; }
 .foot-tag { position: relative; font: 500 clamp(40px, 5vw, 72px)/1.1 var(--serif); letter-spacing: -.01em; color: var(--terra); margin: .2em 0 .5em; }
 .foot-line { position: relative; color: #5a463e; font: italic 500 19px var(--serif); }
-.foot .script, .foot-tag, .foot-line { text-shadow: 0 0 18px rgba(251, 240, 228, .95), 0 0 2px rgba(251, 240, 228, .9); }
+.foot-credit {
+  position: relative; margin-top: clamp(40px, 6vw, 64px);
+  font: 600 13px/1.4 var(--serif); letter-spacing: .14em; text-transform: uppercase; color: #6b4a3e;
+}
+.foot .script, .foot-tag, .foot-line, .foot-credit { text-shadow: 0 0 18px rgba(251, 240, 228, .95), 0 0 2px rgba(251, 240, 228, .9); }
 
 /* ---------------- Video dialog ---------------- */
 .film { padding: 0; border: 0; background: transparent; max-width: min(92vw, 440px); width: 100%; overflow: visible; }
