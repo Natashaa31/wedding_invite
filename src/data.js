@@ -194,14 +194,10 @@ export const MOMENTS = [
   { src: 'a7r00942', caption: 'Side by side' },
   { src: 'img_0179', caption: 'The question' },
   { src: 'ndr09970', caption: 'Pink, gold & glowing' },
-  { src: 'img_0163', caption: 'Red on the deck' },
   { src: 'a7r00973', caption: 'A quiet moment' },
   { src: 'cover', caption: 'Little closer to forever' },
   { src: 'fifty-days', caption: 'Fifty days to go', width: 682 },
-  { src: 'ndr09905', caption: 'One more spin' },
   { src: 'footer', caption: 'Through the old quarter' }, // the same photo as the footer (artifacts/footer.JPG)
-  { src: 'a7r00957', caption: 'That look' },
-  { src: 'img_0281', caption: 'Folk & friends' },
   { src: 'img_0290', caption: 'Pink lane walk' },
 ];
 
