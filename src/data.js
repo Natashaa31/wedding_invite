@@ -182,6 +182,40 @@ export const FUNCTIONS = [
 
 export const DAY_NAMES = { 1: 'Day one', 2: 'Day two', 3: 'Day three' };
 
+/* Our story: the letter that opens from the portrait.
+   lead: the opening words of each paragraph, shown larger, so a quick skim still tells the story. */
+export const STORY = {
+  title: 'Our story',
+  heading: 'From a little introduction to a lifetime of togetherness',
+  parts: [
+    {
+      lead: 'It all began on Aman’s 27th birthday.',
+      text: 'On 5 June 2025, a common connection brought us into each other’s lives. What started with a simple introduction soon turned into endless conversations, shared laughter and, before we knew it, something much deeper. Within a month, we knew we had found someone we wanted to spend a lifetime with.',
+    },
+    {
+      lead: 'There was no looking back!',
+      text: 'Both our families welcomed us with open hearts, and what began as two people getting to know each other quickly became two families coming together.',
+    },
+    {
+      lead: 'Our journey had its share of unexpected turns.',
+      text: 'A difficult September brought a pause to our celebrations, but love and family kept us strong. And on 31 October 2025, we celebrated our Roka, officially marking the beginning of our forever.',
+    },
+    {
+      lead: 'Then came the wedding-date hunt!',
+      text: 'After much anticipation and a few twists of destiny, 2026 had no dates in store for us. Finally, 26 January 2027 became our special day, with Nepal chosen as the destination for our celebrations.',
+    },
+    {
+      lead: 'The year that followed was filled with laughter,',
+      text: 'little arguments and countless memories. Through every high and low, we learnt that love is not just about finding the right person, but choosing them every single day.',
+    },
+    {
+      lead: 'And now, our favourite chapter yet.',
+      text: 'After a beautiful journey of love, learning and growing together, we are all set to begin it with you.',
+    },
+  ],
+  ending: ['From 5 June to 26 January:', 'one beautiful beginning,', 'a thousand memories', 'and a lifetime to go!'],
+};
+
 /* Moments: the cursor trail (desktop) and the tap-to-reveal gallery (mobile). */
 export const MOMENTS = [
   { src: 'a7r02194', caption: 'Swept off her feet' },

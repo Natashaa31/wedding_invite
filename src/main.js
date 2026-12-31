@@ -13,6 +13,8 @@ import Lenis from 'lenis';
 import { createMusic } from './music.js';
 import { initPhotoUpload } from './photo-upload.js';
 import { initRoad } from './road.js';
+import { initStory } from './story.js';
+import { initKeepScrolling, onScreen } from './keep-scrolling.js';
 
 import { COUPLE, GARDEN, TRAVEL, FUNCTIONS, DAY_NAMES, MOMENTS, HUNT } from './data.js';
 import {
@@ -355,6 +357,42 @@ document.addEventListener('click', e => {
   lenis.scrollTo(el, { offset: a.getAttribute('href') === '#top' ? 0 : -8, duration: 1.4 });
 });
 
+/* ---------------- Our story: opens from the portrait ---------------- */
+initStory({
+  dialog: $('#story'), openers: [$('#storyOpen'), $('#portraitArch')], from: () => $('#portraitArch .arch'),
+  reduce, esc,
+  pause: () => lenis?.stop(), resume: () => lenis?.start(),
+  onEnd: () => { if (lenis) lenis.scrollTo('#road', { duration: 1.6 }); else $('#road').scrollIntoView(); },
+});
+
+/* ---------------- Keep scrolling: for guests who have paused ---------------- */
+{
+  const heroEl = $('.hero'), road = $('#road'), foot = $('.foot');
+  const markers = [$('#scrollCue'), $('#roadKeep'), ...$$('.onward')];
+  const onward = () => {
+    const vh = innerHeight, y = scrollY;
+    if (!lenis) { scrollTo(0, y + vh * .8); return; }
+    const portrait = heroEl.offsetHeight - vh, roadTop = road.offsetTop, roadEnd = roadTop + road.offsetHeight - vh;
+    let to = y + vh * .75;
+    if (y < portrait - 20) to = portrait;                                 // through the arch, to the couple
+    else if (y < roadTop - 20) to = roadTop + vh * .5;                    // the car sets off
+    else if (y < roadEnd - 20) to = Math.min(y + vh * 1.2, roadEnd);      // the drive
+    lenis.scrollTo(to, { duration: Math.min(2.4, Math.max(1.1, (to - y) / vh * 1.4)) });
+  };
+  [$('#scrollCue'), $('#roadKeep')].forEach(b => b.addEventListener('click', onward));
+  initKeepScrolling({
+    button: $('#keepScrolling'), onward,
+    blocked: () => !!$('#gate') || !!$('dialog[open]') || !$('#upPanel').hidden && $('#upPanel').getBoundingClientRect().bottom > 0 && $('#upPanel').getBoundingClientRect().top < innerHeight
+      || foot.getBoundingClientRect().top < innerHeight * .8 || markers.some(onScreen),
+  });
+  const letter = $('#storyPage');
+  initKeepScrolling({
+    button: $('#storyKeep'), scroller: letter,
+    blocked: () => !$('#story').open || onScreen($('#storyRide')),
+    onward: () => letter.scrollBy({ top: innerHeight * .65, behavior: reduce ? 'auto' : 'smooth' }),
+  });
+}
+
 /* ---------------- Nav ---------------- */
 const nav = $('#nav');
 const setScrolled = () => nav.toggleAttribute('data-scrolled', scrollY > 30);
@@ -427,13 +465,13 @@ if (!reduce) {
     defaults: { ease: 'none' },
     scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom bottom', scrub: 0.6 },
   })
-    .to('#scrollCue', { opacity: 0, duration: .06 }, 0)
+    .to('#scrollCue', { autoAlpha: 0, duration: .06 }, 0)
     .to('#heroTitle', { opacity: 0, y: -50, duration: .22 }, 0)
     .to($('#wall') || {}, { scale: 2.6, duration: .5, ease: 'power1.in' }, 0)
     .to($('#wall') || {}, { opacity: 0, duration: .12 }, .38)
     .to('#gardenWrap', { scale: 1.3, duration: .6 }, 0)
     .fromTo('.portrait-veil', { opacity: 0 }, { opacity: 1, duration: .2 }, .36)
-    .fromTo('.portrait-in', { opacity: 0, y: 70 }, { opacity: 1, y: 0, duration: .24, ease: 'power2.out' }, .42)
+    .fromTo('.portrait-in', { autoAlpha: 0, y: 70 }, { autoAlpha: 1, y: 0, duration: .24, ease: 'power2.out' }, .42)
     .fromTo('#portraitArch .arch-pic img', { scale: 1.16 }, { scale: 1, duration: .45 }, .42)
     .to({}, { duration: .3 }, .7);
 }
