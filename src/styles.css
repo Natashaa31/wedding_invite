@@ -662,7 +662,7 @@ button { font: inherit; color: inherit; }
 .car-btn:hover { background: var(--terra); color: var(--paper); }
 .car-foot { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 14px; }
 .car-dots { display: flex; justify-content: center; flex-wrap: wrap; gap: 2px; }
-.car-pause { width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(179, 141, 80, .6); background: none; cursor: pointer; display: grid; place-items: center; color: var(--gold-d); }
+.car-pause { flex: none; width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(179, 141, 80, .6); background: none; cursor: pointer; display: grid; place-items: center; color: var(--gold-d); }
 .car-pause svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .car-pause .i-play { display: none; fill: currentColor; stroke-width: 1; }
 .car-pause.is-paused .i-play { display: block; }
